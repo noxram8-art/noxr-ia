@@ -5,24 +5,30 @@ h1{font-size:1.8em}h2{font-size:1.25em;margin-top:1.6em}code{background:#f2f2f2;
 nav{font-size:.9em;margin-bottom:2em}a{color:#0b5cad}</style></head><body>
 <nav><a href="privacidad.html">Español</a></nav>
 <h1>NoxR IA Privacy Policy</h1>
-<p>Last updated: December 2026</p>
+<p>Last updated: 24 December 2026</p>
 <p>NoxR IA is an artificial intelligence assistant that runs <strong>on your own computer</strong>. This policy explains what data the program processes and what data we (NoxRam) process when you buy a license.</p>
 <h2>1. Data the program processes on your computer</h2>
 <ul>
 <li><strong>Conversations, tasks, memory, imported documents, settings and logs.</strong> They are stored only on your computer, in <code>%LOCALAPPDATA%\NoxR_IA</code>, and in the work folders you authorize (by default <code>NoxR_Workspace</code>, in your user folder).</li>
-<li><strong>AI models.</strong> They run on your computer through Ollama. Your messages never leave your computer to generate answers.</li>
+<li><strong>AI models.</strong> They run on your computer through Ollama. Your messages never leave your computer to generate answers, unless you set up an external AI yourself.</li>
 <li><strong>License.</strong> The key and the trial start date are stored on your computer (in the <code>license.json</code> file and in the Windows registry, under <code>HKCU\Software\NoxRIA</code>). The license is checked offline and is not sent to any server.</li>
-<li><strong>Microphone.</strong> It is only turned on when you press the dictation button or enable the wake word. Audio is transcribed on your computer.</li>
-<li><strong>Screenshots and mouse and keyboard control.</strong> They are only used when a task requires them, and with the permissions you configure.</li>
+<li><strong>Microphone.</strong> It is off until you turn it on: when you press the dictation button, enable “Listen to my voice” in Hands-free, or ask the desktop mascot to answer to its name. While listening is on, the microphone stays active even with the window closed, until you turn it off, and an indicator shows it. Audio is transcribed on your computer and is not saved. Anything heard that is not an order for the program is forgotten at once. The text of spoken orders is kept on your computer for 7 days, together with any conversations and tasks they created; it is then deleted automatically, and you can delete it sooner with “Delete what was said”. If you calibrate your voice, only a few adjustment numbers and how the name you chose sounds are saved.</li>
+<li><strong>Recognising who is talking (optional).</strong> It is off until you add a person. With their permission, or that of their parent or guardian if they are a minor, the program computes a numeric voiceprint, which is biometric data, and stores it encrypted on your computer; it keeps no recordings and sends it to nobody. It is used to know who gives an order, not as a password. You can delete it at any time, one by one or all at once, in Hands-free.</li>
+<li><strong>Camera.</strong> It is off until you enable “Read my gestures” in Hands-free or ask the program what it sees. Images are processed in your computer’s memory to recognise the position of your hands, or to show you in the background if you choose so; they are not saved or sent. The only exception: if you have set up an external AI for images yourself and ask the program what it sees, that image is sent to that provider to answer you. Faces are not recognised and nobody is identified. If you calibrate your hand, only a few adjustment numbers (reach, steadiness and pinch opening) are saved on your computer, and you can delete them from the same screen.</li>
+<li><strong>Screenshots, attached files and mouse and keyboard control.</strong> They are only used when a task requires them or you ask for them, and with the permissions you configure. Screenshots taken by the agents and files you attach stay in the program’s data folder until you delete them.</li>
+<li><strong>How it is stored.</strong> Except for passwords, keys and voiceprints, which are encrypted with your Windows account, data is stored unencrypted in your user folder: anyone who can get into your Windows session could read it.</li>
 </ul>
 <p>NoxRam <strong>does not receive</strong> your conversations, files, documents, audio or usage data. The program includes no telemetry or usage analytics.</p>
 <h2>2. Internet connections</h2>
-<p>The program only connects to the Internet in these cases, and always with your authorization:</p>
+<p>The program connects to the Internet only for the following, because you ask for it or have set it up:</p>
 <ul>
-<li>downloading AI models (from the Ollama registry);</li>
+<li>downloading AI models (from the Ollama registry) and, for voice, Whisper models and voices (from Hugging Face);</li>
 <li>downloading optional components from their official sources: ollama.com, gyan.dev (FFmpeg), PyPI, Hugging Face, GitHub and the Playwright CDN;</li>
-<li>searching or browsing the web, when you or an agent request it and you approve it;</li>
-<li>using an external AI provider, if you configure one yourself under "External AI (optional)". In that case, the messages sent to that provider are governed by its own privacy policy. Your API key is stored encrypted on your computer.</li>
+<li>looking up a fact or browsing, when you ask for it, also by voice, or when an agent does it within the permissions you gave it. The search text is sent to Bing and, if it does not answer, to DuckDuckGo (or to the SearXNG search engine you set up), and then the result pages are opened;</li>
+<li>opening in your browser the pages you ask for by name, for example YouTube or a newspaper;</li>
+<li>reading and sending email, if you connect your account: the connection goes straight to your email provider;</li>
+<li>using extensions, MCP servers or automations that check a website, if you add them. Automations keep working with the window closed while the program is running;</li>
+<li>using an external AI provider, if you configure one yourself under "External AI (optional)". In that case, your messages, and images if you also choose it for them, are sent to that provider and are governed by its own privacy policy. Your API key is stored encrypted on your computer.</li>
 </ul>
 <p>Those services may log technical data such as your IP address, according to their own policies.</p>
 <h2>3. Data we process when selling a license</h2>
@@ -38,9 +44,10 @@ nav{font-size:.9em;margin-bottom:2em}a{color:#0b5cad}</style></head><body>
 <h2>4. Your rights</h2>
 <p>You can exercise your rights of access, rectification, erasure, objection, restriction and portability by opening a request at <a href="https://github.com/noxram8-art/noxr-ia/issues">https://github.com/noxram8-art/noxr-ia/issues</a> (just say which right you want to exercise; do not post personal data) and we will reply through a private channel. If you are not satisfied with our response, you can file a complaint with the Spanish Data Protection Agency (Agencia Española de Protección de Datos, <a href="https://www.aepd.es">www.aepd.es</a>).</p>
 <h2>5. How to delete your local data</h2>
-<p>Uninstall NoxR IA from <strong>Windows Settings &gt; Apps</strong> and answer "Yes" when asked whether you want to delete your data. You can also delete the <code>%LOCALAPPDATA%\NoxR_IA</code> folder manually. Ollama models are managed separately, with Ollama.</p>
+<p>Uninstall NoxR IA from <strong>Windows Settings &gt; Apps</strong> and answer "Yes" when asked whether you want to delete your data. You can also delete the <code>%LOCALAPPDATA%\NoxR_IA</code> folder manually.</p>
+<p>Uninstalling does not delete the following, which you can remove yourself: your work folders (by default <code>NoxR_Workspace</code>), the trial start date (in the Windows registry, <code>HKCU\Software\NoxRIA</code>), email passwords you saved in Windows Credential Manager, and Ollama with its models.</p>
 <h2>6. Children</h2>
-<p>NoxR IA is not intended for children under 14.</p>
+<p>NoxR IA is not intended for children under 14, and they should not use it on their own. If an adult wants the program to recognise the voice of a child in their family, the profile is created and authorised by the child’s parent or guardian, is stored only on that computer and can be deleted at any time.</p>
 <h2>7. Changes</h2>
 <p>If we change this policy, we will publish the new version on our website and in the program's release notes.</p>
 <p><strong>Data controller:</strong> NoxRam. Contact: <a href="https://github.com/noxram8-art/noxr-ia/issues">https://github.com/noxram8-art/noxr-ia/issues</a></p>

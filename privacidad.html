@@ -5,24 +5,30 @@ h1{font-size:1.8em}h2{font-size:1.25em;margin-top:1.6em}code{background:#f2f2f2;
 nav{font-size:.9em;margin-bottom:2em}a{color:#0b5cad}</style></head><body>
 <nav><a href="privacy.html">English</a></nav>
 <h1>Política de privacidad de NoxR IA</h1>
-<p>Última actualización: diciembre de 2026</p>
+<p>Última actualización: 24 de diciembre de 2026</p>
 <p>NoxR IA es un asistente de inteligencia artificial que funciona <strong>en tu propio ordenador</strong>. Esta política explica qué datos trata el programa y qué datos tratamos nosotros (NoxRam) cuando compras una licencia.</p>
 <h2>1. Datos que trata el programa en tu equipo</h2>
 <ul>
 <li><strong>Conversaciones, tareas, memoria, documentos importados, ajustes y registros.</strong> Se guardan solo en tu equipo, en <code>%LOCALAPPDATA%\NoxR_IA</code>, y en las carpetas de trabajo que autorices (por defecto <code>NoxR_Workspace</code>, en tu carpeta de usuario).</li>
-<li><strong>Modelos de IA.</strong> Se ejecutan en tu equipo mediante Ollama. Tus mensajes no salen de tu ordenador para generar las respuestas.</li>
+<li><strong>Modelos de IA.</strong> Se ejecutan en tu equipo mediante Ollama. Tus mensajes no salen de tu ordenador para generar las respuestas, salvo que tú configures una IA externa.</li>
 <li><strong>Licencia.</strong> La clave y la fecha de inicio de la prueba se guardan en tu equipo (en el archivo <code>license.json</code> y en el registro de Windows, en <code>HKCU\Software\NoxRIA</code>). La licencia se comprueba sin conexión y no se envía a ningún servidor.</li>
-<li><strong>Micrófono.</strong> Solo se activa cuando pulsas el botón de dictado o activas la palabra de activación. El audio se transcribe en tu equipo.</li>
-<li><strong>Capturas de pantalla y control del ratón y el teclado.</strong> Solo se usan cuando una tarea lo requiere y con los permisos que configures.</li>
+<li><strong>Micrófono.</strong> Está apagado hasta que tú lo enciendes: al pulsar el botón de dictado, al activar «Escuchar mi voz» en Manos libres o al pedir que la mascota de escritorio atienda por su nombre. Con la escucha encendida, el micrófono sigue activo aunque la ventana esté cerrada, hasta que la apagas, y un indicador lo muestra. El audio se transcribe en tu equipo y no se guarda. Lo que se oye y no es una orden para el programa se olvida al momento. De las órdenes habladas se guarda el texto en tu equipo durante 7 días, junto con las conversaciones y tareas que hayan creado; después se borra solo, y puedes borrarlo antes con «Borrar lo hablado». Si calibras tu voz, solo se guardan unos números de ajuste y cómo suena el nombre que le has puesto.</li>
+<li><strong>Reconocer quién habla (opcional).</strong> Está apagado hasta que añades a una persona. Con su permiso, o con el de su padre, madre o tutor si es menor, el programa calcula una huella numérica de su voz, que es un dato biométrico, y la guarda cifrada en tu equipo; no guarda grabaciones ni la envía a nadie. Sirve para saber quién da una orden y no como contraseña. Se borra cuando quieras, de una en una o todas, en Manos libres.</li>
+<li><strong>Cámara.</strong> Está apagada hasta que activas «Leer mis gestos» en Manos libres o le preguntas al programa qué ve. Las imágenes se procesan en la memoria de tu equipo para reconocer la posición de tus manos o para mostrarte de fondo si lo eliges; no se guardan ni se envían. La única excepción: si has configurado tú una IA externa para imágenes y preguntas al programa qué ve, esa imagen se envía a ese proveedor para responderte. No se reconocen caras ni se identifica a nadie. Si calibras tu mano, solo se guardan en tu equipo unos números de ajuste (alcance, pulso y apertura de la pinza), que puedes borrar desde la misma pantalla.</li>
+<li><strong>Capturas de pantalla, archivos adjuntos y control del ratón y el teclado.</strong> Solo se usan cuando una tarea lo requiere o tú lo pides, y con los permisos que configures. Las capturas que hacen los agentes y los archivos que adjuntas se quedan en la carpeta de datos del programa hasta que los borras.</li>
+<li><strong>Cómo se guarda.</strong> Salvo las contraseñas, las claves y las huellas de voz, que van cifradas con tu cuenta de Windows, los datos se guardan sin cifrar en tu carpeta de usuario: quien pueda entrar en tu sesión de Windows podría leerlos.</li>
 </ul>
 <p>NoxRam <strong>no recibe</strong> tus conversaciones, archivos, documentos, audio ni datos de uso. El programa no incluye telemetría ni análisis de uso.</p>
 <h2>2. Conexiones a Internet</h2>
-<p>El programa solo se conecta a Internet en estos casos, y siempre con tu autorización:</p>
+<p>El programa se conecta a Internet solo para esto, porque lo pides tú o porque lo has configurado:</p>
 <ul>
-<li>descargar modelos de IA (desde el registro de Ollama);</li>
+<li>descargar modelos de IA (desde el registro de Ollama) y, para la voz, modelos Whisper y voces (desde Hugging Face);</li>
 <li>descargar componentes opcionales desde sus fuentes oficiales: ollama.com, gyan.dev (FFmpeg), PyPI, Hugging Face, GitHub y el CDN de Playwright;</li>
-<li>buscar o navegar por la web, cuando tú o un agente lo pedís y lo apruebas;</li>
-<li>usar un proveedor de IA externo, si lo configuras tú en «IA externa (opcional)». En ese caso, los mensajes que se envíen a ese proveedor se rigen por su propia política de privacidad. Tu clave de API se guarda cifrada en tu equipo.</li>
+<li>buscar un dato o navegar, cuando lo pides tú, también de viva voz, o cuando lo hace un agente dentro de los permisos que le has dado. El texto de la búsqueda se envía a Bing y, si no responde, a DuckDuckGo (o al buscador SearXNG que hayas configurado), y después se abren las páginas de los resultados;</li>
+<li>abrir en tu navegador las páginas que pides por su nombre, por ejemplo YouTube o un periódico;</li>
+<li>leer y enviar correo, si conectas tu cuenta: la conexión va directamente a tu proveedor de correo;</li>
+<li>usar extensiones, servidores MCP o automatizaciones que consulten una web, si los añades tú. Las automatizaciones siguen funcionando con la ventana cerrada mientras el programa esté en marcha;</li>
+<li>usar un proveedor de IA externo, si lo configuras tú en «IA externa (opcional)». En ese caso, los mensajes, y las imágenes si lo eliges también para ellas, se envían a ese proveedor y se rigen por su propia política de privacidad. Tu clave de API se guarda cifrada en tu equipo.</li>
 </ul>
 <p>Esos servicios pueden registrar datos técnicos como tu dirección IP, según sus propias políticas.</p>
 <h2>3. Datos que tratamos al vender una licencia</h2>
@@ -38,9 +44,10 @@ nav{font-size:.9em;margin-bottom:2em}a{color:#0b5cad}</style></head><body>
 <h2>4. Tus derechos</h2>
 <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad abriendo una consulta en <a href="https://github.com/noxram8-art/noxr-ia/issues">https://github.com/noxram8-art/noxr-ia/issues</a> (indica solo que quieres ejercer un derecho; no publiques datos personales) y te responderemos por un canal privado. Si no estás conforme con la respuesta, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">www.aepd.es</a>).</p>
 <h2>5. Cómo borrar tus datos locales</h2>
-<p>Desinstala NoxR IA desde <strong>Configuración de Windows &gt; Aplicaciones</strong> y responde «Sí» cuando te pregunte si quieres borrar tus datos. También puedes borrar a mano la carpeta <code>%LOCALAPPDATA%\NoxR_IA</code>. Los modelos de Ollama se gestionan aparte, con Ollama.</p>
+<p>Desinstala NoxR IA desde <strong>Configuración de Windows &gt; Aplicaciones</strong> y responde «Sí» cuando te pregunte si quieres borrar tus datos. También puedes borrar a mano la carpeta <code>%LOCALAPPDATA%\NoxR_IA</code>.</p>
+<p>Al desinstalar no se borran, y puedes quitarlos tú: tus carpetas de trabajo (por defecto <code>NoxR_Workspace</code>), la fecha de inicio de la prueba (en el registro de Windows, <code>HKCU\Software\NoxRIA</code>), las contraseñas de correo que hayas guardado en el Administrador de credenciales de Windows, y Ollama con sus modelos.</p>
 <h2>6. Menores</h2>
-<p>NoxR IA no está dirigido a menores de 14 años.</p>
+<p>NoxR IA no está dirigido a menores de 14 años y no deben usarlo por su cuenta. Si un adulto quiere que el programa reconozca la voz de un menor de su familia, el perfil lo crea y lo autoriza su padre, madre o tutor, se guarda solo en ese equipo y se puede borrar en cualquier momento.</p>
 <h2>7. Cambios</h2>
 <p>Si cambiamos esta política, publicaremos la nueva versión en nuestra web y en las notas de la versión del programa.</p>
 <p><strong>Responsable del tratamiento:</strong> NoxRam. Contacto: <a href="https://github.com/noxram8-art/noxr-ia/issues">https://github.com/noxram8-art/noxr-ia/issues</a></p>
