@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Precios · MusicalIA Song Maker</title>
+<!-- seo -->
+<meta name="description" content="Canción regalo, Regalo Premium y suscripción. Escuchas 30 segundos gratis antes de pagar. Precios con IVA incluido.">
+<link rel="canonical" href="https://noxram8-art.github.io/noxr-ia/musica/precios.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MusicalIA Song Maker">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Precios · MusicalIA Song Maker">
+<meta property="og:description" content="Canción regalo, Regalo Premium y suscripción. Escuchas 30 segundos gratis antes de pagar. Precios con IVA incluido.">
+<meta property="og:url" content="https://noxram8-art.github.io/noxr-ia/musica/precios.html">
+<meta property="og:image" content="https://noxram8-art.github.io/noxr-ia/musica/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MusicalIA: una canción con su nombre. Escúchala antes de pagar.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
 <meta name="theme-color" content="#120d1d">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/app.css">
@@ -15,20 +30,20 @@
 <body>
 <main class="wrap">
   <section>
-    <h2 data-i18n="pp.title"></h2>
-    <p class="sub" data-i18n="pp.sub"></p>
+    <h1 class="page" data-i18n="pp.title">Escucha tu canción antes de pagar</h1>
+    <p class="sub" data-i18n="pp.sub">Creamos la canción, oyes 30 segundos gratis y pagas solo si te gusta. Precios con IVA incluido.</p>
     <div id="pmsg"></div>
-    <div class="grid c4" id="prices"></div>
+    <div class="grid c3 plans" id="prices"></div>
     <label class="waiver"><input type="checkbox" id="waiver"><span data-i18n-html="pl.waiver"></span></label>
-    <div id="buyMsg"></div>
+    <div id="buyMsg" role="alert"></div>
     <p class="hint" id="mode"></p>
     <p class="hint" data-i18n="pp.vat"></p>
   </section>
 </main>
 <script>
 MUSICALIA.add({
-  es: { 'pp.title': 'Elige cómo quieres crear', 'pp.sub': 'Sin anuncios. Precios con IVA incluido.', 'pp.vat': 'Pago seguro con Stripe. Puedes cancelar la suscripción en cualquier momento desde tu cuenta.', 'pp.cancel': 'Pago cancelado. No se ha cobrado nada.' },
-  en: { 'pp.title': 'Choose how you want to create', 'pp.sub': 'No ads. Prices include VAT.', 'pp.vat': 'Secure payment with Stripe. Cancel your subscription anytime from your account.', 'pp.cancel': 'Payment cancelled. Nothing was charged.' },
+  es: { 'pp.title': 'Escucha tu canción antes de pagar', 'pp.sub': 'Creamos la canción, oyes 30 segundos gratis y pagas solo si te gusta. Precios con IVA incluido.', 'pp.vat': 'Pago seguro con Stripe. Puedes cancelar la suscripción en cualquier momento desde tu cuenta.', 'pp.cancel': 'Pago cancelado. No se ha cobrado nada.' },
+  en: { 'pp.title': 'Hear your song before paying', 'pp.sub': 'We make the song, you hear 30 seconds for free and pay only if you like it. Prices include VAT.', 'pp.vat': 'Secure payment with Stripe. Cancel your subscription anytime from your account.', 'pp.cancel': 'Payment cancelled. Nothing was charged.' },
 });
 document.addEventListener('musicalia:ready', async () => {
   const M = MUSICALIA;

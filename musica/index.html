@@ -3,10 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MusicalIA Song Maker · Una canción con su nombre, en un minuto</title>
-<meta name="description" content="Crea una canción personalizada con el nombre y los detalles de esa persona. Letra y voz hechas para ella, lista en unos minutos.">
-<meta property="og:title" content="MusicalIA Song Maker">
-<meta property="og:description" content="Una canción con su nombre, en un minuto.">
+<title>MusicalIA Song Maker · Una canción con su nombre. Escúchala antes de pagar</title>
+<!-- seo -->
+<meta name="description" content="Crea una canción personalizada con el nombre y los detalles de esa persona. Escucha 30 segundos gratis y paga solo si te gusta.">
+<link rel="canonical" href="https://noxram8-art.github.io/noxr-ia/musica/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MusicalIA Song Maker">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="MusicalIA Song Maker · Una canción con su nombre. Escúchala antes de pagar">
+<meta property="og:description" content="Crea una canción personalizada con el nombre y los detalles de esa persona. Escucha 30 segundos gratis y paga solo si te gusta.">
+<meta property="og:url" content="https://noxram8-art.github.io/noxr-ia/musica/">
+<meta property="og:image" content="https://noxram8-art.github.io/noxr-ia/musica/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MusicalIA: una canción con su nombre. Escúchala antes de pagar.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
 <meta name="theme-color" content="#120d1d">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/app.css">
@@ -19,17 +31,17 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="pill" data-i18n="h.pill"></span>
-        <h1 data-i18n-html="h.title"></h1>
-        <p class="lead" data-i18n="h.lead"></p>
+        <span class="pill" data-i18n="h.pill">🎁 El regalo que nadie espera</span>
+        <h1 data-i18n-html="h.title">Una canción <em>con su nombre</em>. Escúchala antes de pagar.</h1>
+        <p class="lead" data-i18n="h.lead">Cuéntanos quién es, tres cosas que la hacen única y vuestra historia. En unos minutos tienes su canción, con letra propia y una voz creada con IA.</p>
         <div class="cta">
-          <a class="btn" href="crear.html" data-i18n="h.cta"></a>
-          <a class="btn ghost" href="#escuchar" data-i18n="h.listen"></a>
+          <a class="btn" href="crear.html" data-i18n="h.cta">Crear su canción →</a>
+          <a class="btn ghost" href="#escuchar" data-i18n="h.listen">Escuchar ejemplos</a>
         </div>
-        <p class="note" data-i18n="h.note"></p>
+        <p class="note" data-i18n="h.note">30 segundos gratis, sin tarjeta. Si te gusta, la canción completa es un pago único de 14,99 €.</p>
       </div>
       <div class="hero-card">
-        <div class="for" data-i18n="h.cardFor"></div>
+        <div class="for" data-i18n="h.cardFor">Ejemplo · para el cumple de Marta</div>
         <h3>La leyenda del café y la guitarra</h3>
         <div class="player" id="heroPlayer"></div>
         <pre>Treinta años, playa y sol,
@@ -42,92 +54,74 @@ Marta, la leyenda del café y la guitarra…</pre>
 
   <section id="como">
     <div class="wrap">
-      <h2 data-i18n="how.title"></h2>
-      <p class="sub" data-i18n="how.sub"></p>
+      <h2 data-i18n="how.title">Así de fácil</h2>
+      <p class="sub" data-i18n="how.sub">Sin saber de música. Desde el móvil.</p>
       <div class="grid c3">
-        <div class="card"><div class="step-n">1</div><h3 data-i18n="how.1t"></h3><p data-i18n="how.1p"></p></div>
-        <div class="card"><div class="step-n">2</div><h3 data-i18n="how.2t"></h3><p data-i18n="how.2p"></p></div>
-        <div class="card"><div class="step-n">3</div><h3 data-i18n="how.3t"></h3><p data-i18n="how.3p"></p></div>
+        <div class="card"><div class="step-n">1</div><h3 data-i18n="how.1t">Cuéntanos quién es</h3><p data-i18n="how.1p">Su nombre, la ocasión y detalles reales: lo que le encanta, sus manías, vuestros recuerdos.</p></div>
+        <div class="card"><div class="step-n">2</div><h3 data-i18n="how.2t">Escúchala gratis</h3><p data-i18n="how.2p">Eliges el tono, la voz y el estilo. Creamos la canción y oyes 30 segundos sin pagar.</p></div>
+        <div class="card"><div class="step-n">3</div><h3 data-i18n="how.3t">Si te gusta, regálala</h3><p data-i18n="how.3p">Pagas una vez y se desbloquea entera: la descargas o mandas el enlace por WhatsApp.</p></div>
       </div>
     </div>
   </section>
 
   <section id="escuchar">
     <div class="wrap">
-      <h2 data-i18n="s.title"></h2>
-      <p class="sub" data-i18n="s.sub"></p>
+      <h2 data-i18n="s.title">Escucha cómo suenan</h2>
+      <p class="sub" data-i18n="s.sub">Canciones de ejemplo hechas con MusicalIA a partir de tres detalles.</p>
       <div class="grid c3" id="samples"></div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <h2 data-i18n="p.title"></h2>
-      <p class="sub" data-i18n="p.sub"></p>
-      <div class="grid c4" id="prices"></div>
-      <p style="margin-top:18px"><a href="precios.html" data-i18n="p.more"></a></p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 data-i18n="q.title"></h2>
-      <p class="sub" data-i18n="q.sub"></p>
-      <div class="grid c3">
-        <blockquote class="card quote"><span class="example-badge" data-i18n="q.badge"></span><div data-i18n="q.1"></div><footer data-i18n="q.1a"></footer></blockquote>
-        <blockquote class="card quote"><span class="example-badge" data-i18n="q.badge"></span><div data-i18n="q.2"></div><footer data-i18n="q.2a"></footer></blockquote>
-        <blockquote class="card quote"><span class="example-badge" data-i18n="q.badge"></span><div data-i18n="q.3"></div><footer data-i18n="q.3a"></footer></blockquote>
+      <h2 data-i18n="p.title">Precios claros</h2>
+      <p class="sub" data-i18n="p.sub">Escuchas primero. Pagas solo si te gusta.</p>
+      <div class="grid c3 plans" id="prices">
+        <div class="card price best"><h3>Canción regalo</h3><p>14,99 €, pago único (precio de lanzamiento). La canción completa, de hasta 2 minutos, en MP3, con página de regalo y 1 cambio de letra.</p></div>
+        <div class="card price"><h3>Regalo Premium</h3><p>34,99 €, pago único. Todo lo de la Canción regalo, una segunda versión y un vídeo vertical con la letra.</p></div>
+        <div class="card price"><h3>Muestra gratis</h3><p>0 €. Creamos la canción entera y escuchas 30 segundos. 2 muestras por cuenta, sin tarjeta.</p></div>
+        <div class="card price sub-plan"><p>Suscripción: 9,99 € al mes, 20 canciones de hasta 1 minuto.</p></div>
       </div>
+      <p style="margin-top:18px"><a href="precios.html" data-i18n="p.more">Ver todos los detalles de los precios →</a></p>
     </div>
   </section>
 
   <section id="preguntas" class="faq">
     <div class="wrap" style="max-width:820px">
-      <h2 data-i18n="f.title"></h2>
-      <div id="faq"></div>
-      <p style="margin-top:26px"><a class="btn" href="crear.html" data-i18n="h.cta"></a></p>
+      <h2 data-i18n="f.title">Preguntas frecuentes</h2>
+      <div id="faq">
+        <details><summary>¿Cómo es eso de escuchar antes de pagar?</summary><p>Creamos la canción entera y te dejamos oír 30 segundos gratis, con el estribillo. Si te gusta, pagas y se desbloquea esa misma canción completa. Si no, no pagas nada. Tienes 2 muestras por cuenta.</p></details>
+        <details><summary>¿Cuánto tarda?</summary><p>Unos minutos. Si hay más canciones en marcha, ves cuántas tienes delante. Puedes cerrar la página: la canción se queda en “Mi cuenta”.</p></details>
+        <details><summary>¿En qué idiomas?</summary><p>En español y en inglés.</p></details>
+        <details><summary>¿Puedo descargarla y compartirla?</summary><p>Sí. La Canción regalo, el Regalo Premium y las canciones de la suscripción se descargan en MP3 y tienen un enlace para compartir. La muestra gratis solo la oyes tú.</p></details>
+        <details><summary>¿Puedo cambiar algo de la letra?</summary><p>Sí: la Canción regalo y el Regalo Premium incluyen 1 cambio. Corriges la letra y la volvemos a cantar; la música también cambia. La versión anterior no se pierde. Las canciones de la suscripción no incluyen cambios.</p></details>
+        <details><summary>¿Qué incluye el Regalo Premium?</summary><p>Todo lo de la Canción regalo y, además, una segunda versión con la misma letra y otra música, y un vídeo vertical con la letra para WhatsApp, Instagram o TikTok.</p></details>
+        <details><summary>¿Cuánto tiempo la guardáis?</summary><p>Las canciones pagadas no caducan. Las muestras que no compras se borran a los 30 días.</p></details>
+        <details><summary>¿La suscripción se renueva sola?</summary><p>Sí: es un pago mensual que se renueva hasta que la canceles desde “Mi cuenta”. Sigue activa hasta el final del mes pagado. La Canción regalo y el Regalo Premium son un pago único, sin cobros después.</p></details>
+        <details><summary>¿Puedo usarla en redes?</summary><p>Sí, para uso personal: regalar, compartir en tus redes, ponerla en una fiesta. No para venderla ni registrarla como tuya en plataformas de música.</p></details>
+        <details><summary>¿Quién canta?</summary><p>Una voz creada con inteligencia artificial. No imitamos a cantantes reales.</p></details>
+      </div>
+      <p style="margin-top:26px"><a class="btn" href="crear.html" data-i18n="h.cta">Crear su canción →</a></p>
     </div>
   </section>
 </main>
 <script src="js/plans.js"></script>
 <script>
+// El texto español está escrito en el HTML (lo leen los buscadores); aquí solo va el inglés.
 MUSICALIA.add({
-  es: {
-    'h.pill': '🎁 El regalo que nadie espera',
-    'h.title': 'Una canción <em>con su nombre</em>, en un minuto.',
-    'h.lead': 'Cuéntanos quién es, tres cosas que la hacen única y vuestra historia. Escribimos la letra, le ponemos voz y música, y te la damos lista para regalar.',
-    'h.cta': 'Crear su canción →', 'h.listen': 'Escuchar ejemplos',
-    'h.note': 'Tu primera canción de 30 segundos es gratis. Sin tarjeta.',
-    'h.cardFor': 'Ejemplo · para el cumple de Marta',
-    'how.title': 'Así de fácil', 'how.sub': 'Sin saber de música. Desde el móvil.',
-    'how.1t': 'Cuéntanos quién es', 'how.1p': 'Su nombre, la ocasión y detalles reales: lo que le encanta, sus manías, vuestros recuerdos.',
-    'how.2t': 'Elige cómo suena', 'how.2p': 'Divertida, romántica o moderna. Voz de chica o de chico. Pop, rock, reguetón, balada y muchos más.',
-    'how.3t': 'Regálala', 'how.3p': 'En unos minutos tienes su canción con la letra. Descárgala o mándale el enlace por WhatsApp.',
-    's.title': 'Escucha cómo suenan', 's.sub': 'Canciones de ejemplo hechas con MusicalIA a partir de tres detalles.',
-    'p.title': 'Precios claros', 'p.sub': 'Sin anuncios. Cancela cuando quieras.', 'p.more': 'Ver todos los detalles de los precios →',
-    'q.title': 'Lo que dicen', 'q.sub': 'Aquí irán opiniones reales de clientes.', 'q.badge': 'Ejemplo',
-    'q.1': '“Se la puse a mi madre en su cumpleaños y lloró desde el primer verso. Sale su perro y todo.”', 'q.1a': 'Texto de ejemplo',
-    'q.2': '“La de broma para el grupo de amigos fue el mejor momento de la cena.”', 'q.2a': 'Texto de ejemplo',
-    'q.3': '“Le hice una a mi novio por nuestro aniversario. La escucha en bucle.”', 'q.3a': 'Texto de ejemplo',
-    'f.title': 'Preguntas frecuentes',
-  },
   en: {
     'h.pill': '🎁 The gift nobody expects',
-    'h.title': 'A song <em>with their name</em>, in a minute.',
-    'h.lead': 'Tell us who they are, three things that make them unique and your story. We write the lyrics, add voice and music, and hand it to you ready to give.',
+    'h.title': 'A song <em>with their name</em>. Hear it before you pay.',
+    'h.lead': 'Tell us who they are, three things that make them unique and your story. In a few minutes you have their song, with its own lyrics and a voice created with AI.',
     'h.cta': 'Create their song →', 'h.listen': 'Listen to examples',
-    'h.note': 'Your first 30-second song is free. No card needed.',
+    'h.note': '30 seconds for free, no card. If you like it, the full song is a one-time payment of €14.99.',
     'h.cardFor': "Example · for Marta's birthday",
     'how.title': 'That easy', 'how.sub': 'No music skills needed. From your phone.',
     'how.1t': 'Tell us who they are', 'how.1p': 'Their name, the occasion and real details: what they love, their quirks, your memories.',
-    'how.2t': 'Choose the sound', 'how.2p': 'Funny, romantic or modern. Female or male voice. Pop, rock, reggaeton, ballad and many more.',
-    'how.3t': 'Give it', 'how.3p': 'In a few minutes you get their song with lyrics. Download it or send the link on WhatsApp.',
+    'how.2t': 'Listen for free', 'how.2p': 'Choose the mood, the voice and the style. We make the song and you hear 30 seconds without paying.',
+    'how.3t': 'If you like it, give it', 'how.3p': 'Pay once and the whole song is unlocked: download it or send the link on WhatsApp.',
     's.title': 'Hear how they sound', 's.sub': 'Example songs made with MusicalIA from three details.',
-    'p.title': 'Simple pricing', 'p.sub': 'No ads. Cancel anytime.', 'p.more': 'See full pricing details →',
-    'q.title': 'What people say', 'q.sub': 'Real customer reviews will go here.', 'q.badge': 'Example',
-    'q.1': '“I played it for my mum on her birthday and she cried from the first line. Even her dog is in it.”', 'q.1a': 'Example text',
-    'q.2': '“The funny one for our group of friends was the best moment of the dinner.”', 'q.2a': 'Example text',
-    'q.3': '“I made one for my boyfriend for our anniversary. He plays it on repeat.”', 'q.3a': 'Example text',
+    'p.title': 'Simple pricing', 'p.sub': 'Listen first. Pay only if you like it.', 'p.more': 'See full pricing details →',
     'f.title': 'Frequently asked questions',
   },
 });
@@ -136,30 +130,48 @@ const SAMPLES = [
   { file: 'pablo', es: ['Para Pablo', 'Romántica · pop · 45 s', 'cocinero, ronca, su perro Toby'], en: ['For Pablo', 'Romantic · pop · 45 s', 'chef, snores, his dog Toby'] },
   { file: 'lucia', es: ['Para Lucía', 'Moderna · rock · 30 s', 'enfermera, siempre llega tarde, ama el sushi'], en: ['For Lucía', 'Modern · rock · 30 s', 'nurse, always late, loves sushi'] },
 ];
-const FAQ = {
-  es: [
-    ['¿Cuánto tarda?', 'Unos 3 minutos. Puedes dejar la página abierta y escucharla en cuanto esté.'],
-    ['¿En qué idiomas?', 'En español e inglés de momento. Pronto más idiomas.'],
-    ['¿Puedo descargarla y compartirla?', 'Sí, con la canción regalo, el Regalo Premium o la suscripción te la descargas en MP3 y tienes un enlace para compartir. La canción gratis se escucha en la web.'],
-    ['¿Qué incluye el Regalo Premium?', 'Todo lo de la canción regalo, más 2 versiones de la canción para que elijas la que más te guste, un vídeo vertical con la letra para WhatsApp, Instagram o TikTok y 1 cambio de letra gratis.'],
-    ['¿La suscripción se renueva sola?', 'Sí: es un pago mensual que se renueva cada mes hasta que la canceles. Te lo indicamos antes de pagar. La canción regalo y el Regalo Premium son un pago único, sin cobros después.'],
-    ['¿Puedo usarla en redes?', 'Sí, para uso personal: regalar, compartir en tus redes, ponerla en una fiesta. No para venderla ni registrarla como tuya en plataformas de música.'],
-    ['¿Quién canta?', 'Una voz creada con inteligencia artificial. No imitamos a cantantes reales.'],
-    ['¿Cómo cancelo la suscripción?', 'Desde “Mi cuenta”, con un clic. Sigues teniendo tus canciones del mes hasta que termine.'],
-    ['¿Y si no me gusta?', 'Escríbenos y te ayudamos a hacer otra versión.'],
+const FAQ_EN = [
+  [
+    "How does listening before paying work?",
+    "We make the whole song and let you hear 30 seconds for free, chorus included. If you like it, you pay and that very song is unlocked in full. If not, you pay nothing. You get 2 samples per account."
   ],
-  en: [
-    ['How long does it take?', 'About 3 minutes. Keep the page open and listen as soon as it is ready.'],
-    ['Which languages?', 'Spanish and English for now. More soon.'],
-    ['Can I download and share it?', 'Yes, with the gift song, the Premium gift or the subscription you download an MP3 and get a share link. The free song plays on the website.'],
-    ['What does the Premium gift include?', 'Everything in the gift song, plus 2 versions of the song to pick your favourite, a vertical lyric video for WhatsApp, Instagram or TikTok and 1 free lyrics change.'],
-    ['Does the subscription renew automatically?', 'Yes: it is billed monthly and renews every month until you cancel. We tell you before you pay. The gift song and the Premium gift are one-time payments, with no later charges.'],
-    ['Can I post it on social media?', 'Yes, for personal use: gifts, your social media, a party. Not to sell it or register it as yours on music platforms.'],
-    ['Who sings?', 'A voice created with artificial intelligence. We never imitate real singers.'],
-    ['How do I cancel?', 'From “My account”, in one click. You keep your songs until the month ends.'],
-    ['What if I do not like it?', 'Write to us and we will help you make another version.'],
+  [
+    "How long does it take?",
+    "A few minutes. If other songs are in progress, you see how many are ahead. You can close the page: the song stays in “My account”."
   ],
-};
+  [
+    "Which languages?",
+    "Spanish and English."
+  ],
+  [
+    "Can I download and share it?",
+    "Yes. The Gift song, the Premium gift and subscription songs can be downloaded as MP3 and have a share link. Only you can hear the free sample."
+  ],
+  [
+    "Can I change the lyrics?",
+    "Yes: the Gift song and the Premium gift include 1 change. You edit the lyrics and we sing it again; the music changes too. The previous version is kept. Subscription songs do not include changes."
+  ],
+  [
+    "What does the Premium gift include?",
+    "Everything in the Gift song plus a second version with the same lyrics and different music, and a vertical lyric video for WhatsApp, Instagram or TikTok."
+  ],
+  [
+    "How long do you keep it?",
+    "Paid songs do not expire. Samples you do not buy are deleted after 30 days."
+  ],
+  [
+    "Does the subscription renew automatically?",
+    "Yes: it is billed monthly and renews until you cancel it from “My account”. It stays active until the end of the paid month. The Gift song and the Premium gift are one-time payments, with no later charges."
+  ],
+  [
+    "Can I post it on social media?",
+    "Yes, for personal use: gifts, your social media, a party. Not to sell it or register it as yours on music platforms."
+  ],
+  [
+    "Who sings?",
+    "A voice created with artificial intelligence. We never imitate real singers."
+  ]
+];
 document.addEventListener('musicalia:ready', () => {
   const M = MUSICALIA;
   M.player(document.getElementById('heroPlayer'), 'muestras/marta.mp3');
@@ -172,8 +184,13 @@ document.addEventListener('musicalia:ready', () => {
     box.append(card);
     M.player(card.querySelector('.player'), `muestras/${s.file}.mp3`);
   }
-  document.getElementById('faq').innerHTML = (FAQ[M.lang] ?? FAQ.es).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-  renderPlans(document.getElementById('prices'), { linkOnly: true });
+  if (M.lang === 'en') document.getElementById('faq').innerHTML = FAQ_EN.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+  renderPlans(document.getElementById('prices'), { linkOnly: true }).then((cfg) => {
+    // Si cambia el precio en el servidor, cambia también aquí.
+    const p = cfg && (cfg.prices.giftLaunch ?? cfg.prices.gift);
+    const el = document.querySelector('[data-i18n="h.note"]');
+    if (p) el.textContent = el.textContent.replace(/14,99 €|€14\.99/, p);
+  });
 });
 </script>
 </body>

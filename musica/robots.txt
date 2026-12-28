@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://noxram8-art.github.io/noxr-ia/musica/sitemap.xml

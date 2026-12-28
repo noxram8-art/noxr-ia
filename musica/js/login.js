@@ -5,7 +5,7 @@ MUSICALIA.add({
     'li.email': 'Tu email', 'li.send': 'Enviarme el código', 'li.code': 'Código de 6 cifras',
     'li.sent': 'Te hemos enviado un código a {email}. Mira también en spam.', 'li.go': 'Entrar', 'li.other': 'Usar otro email',
     'err.bad_email': 'Ese email no parece correcto.', 'err.bad_code': 'El código no es correcto.', 'err.code_expired': 'El código ha caducado. Pide otro.',
-    'err.wait': 'Espera unos segundos antes de pedir otro código.', 'err.rate_limited': 'Demasiados intentos. Prueba dentro de un rato.',
+    'err.wait': 'Espera unos segundos antes de pedir otro código.',
     'li.legal': 'Al entrar aceptas la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>.',
   },
   en: {
@@ -13,7 +13,7 @@ MUSICALIA.add({
     'li.email': 'Your email', 'li.send': 'Send me the code', 'li.code': '6-digit code',
     'li.sent': 'We sent a code to {email}. Check your spam folder too.', 'li.go': 'Sign in', 'li.other': 'Use another email',
     'err.bad_email': 'That email does not look right.', 'err.bad_code': 'That code is not correct.', 'err.code_expired': 'The code expired. Ask for a new one.',
-    'err.wait': 'Wait a few seconds before asking for another code.', 'err.rate_limited': 'Too many attempts. Try again later.',
+    'err.wait': 'Wait a few seconds before asking for another code.',
     'li.legal': 'By signing in you accept the <a href="legal/privacidad.html" target="_blank">privacy policy</a>.',
   },
 });

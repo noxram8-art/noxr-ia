@@ -9,6 +9,19 @@
       'player.play': 'Reproducir', 'player.pause': 'Pausa',
       'err.generic': 'Algo ha fallado. Inténtalo de nuevo en un momento.',
       'err.offline': 'No conseguimos conectar con el estudio. Puede que esté apagado: inténtalo más tarde.',
+      'err.rate_limited': 'Demasiados intentos. Prueba dentro de un rato.',
+      'err.busy': 'Ya estamos haciendo otra canción tuya. Espera a que termine.',
+      'err.content_blocked': 'No podemos cantar esto. Quita lo que pueda ofender, amenazar o imitar a un cantante real y prueba otra vez. No se ha gastado nada.',
+      'err.lyrics_refused': 'No podemos escribir una canción con esos detalles. Cámbialos y prueba otra vez. No se ha gastado nada.',
+      'err.already_paid': 'Esta canción ya está pagada. Recarga la página para escucharla entera.',
+      'err.already_subscribed': 'Ya tienes una suscripción. Puedes gestionarla desde “Mi cuenta”.',
+      'err.payments_off': 'Los pagos todavía no están activados.',
+      'err.payment_failed': 'No hemos podido abrir el pago. No se ha cobrado nada: prueba otra vez.',
+      'err.email_failed': 'No hemos podido enviarte el código. Revisa el email o prueba más tarde.',
+      'nav.menu': 'Menú', 'player.seek': 'Posición de la canción',
+      'job.ahead1': 'Hay 1 canción delante.', 'job.ahead': 'Hay {n} canciones delante.',
+      'job.offline': 'Se ha cortado la conexión con el estudio. Seguimos intentándolo: tu canción no se pierde.',
+      'job.lost': 'No encontramos este trabajo. Mira en “Mi cuenta” si tu canción ya está lista.',
     },
     en: {
       'nav.how': 'How it works', 'nav.samples': 'Listen', 'nav.prices': 'Pricing', 'nav.faq': 'FAQ',
@@ -18,6 +31,19 @@
       'player.play': 'Play', 'player.pause': 'Pause',
       'err.generic': 'Something went wrong. Please try again in a moment.',
       'err.offline': 'We could not reach the studio. It may be offline: please try later.',
+      'err.rate_limited': 'Too many attempts. Try again later.',
+      'err.busy': 'We are already making another song of yours. Wait for it to finish.',
+      'err.content_blocked': 'We cannot sing this. Remove anything that may offend, threaten or imitate a real singer and try again. Nothing was used up.',
+      'err.lyrics_refused': 'We cannot write a song with those details. Change them and try again. Nothing was used up.',
+      'err.already_paid': 'This song is already paid. Reload the page to hear all of it.',
+      'err.already_subscribed': 'You already have a subscription. You can manage it from “My account”.',
+      'err.payments_off': 'Payments are not enabled yet.',
+      'err.payment_failed': 'We could not open the payment. Nothing was charged: please try again.',
+      'err.email_failed': 'We could not send you the code. Check the email or try later.',
+      'nav.menu': 'Menu', 'player.seek': 'Song position',
+      'job.ahead1': 'There is 1 song ahead.', 'job.ahead': 'There are {n} songs ahead.',
+      'job.offline': 'The connection to the studio dropped. We keep trying: your song is not lost.',
+      'job.lost': 'We cannot find this job. Check “My account” to see if your song is ready.',
     },
   };
   const M = (window.MUSICALIA = {});
@@ -33,8 +59,10 @@
   M.label = (group, id) => window.LABELS?.[M.lang]?.[group]?.[id] ?? window.LABELS?.es?.[group]?.[id] ?? id;
   M.apply = (root = document) => {
     document.documentElement.lang = M.lang;
-    root.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = M.t(el.dataset.i18n)));
-    root.querySelectorAll('[data-i18n-html]').forEach((el) => (el.innerHTML = M.t(el.dataset.i18nHtml)));
+    // Si no hay traducción, se queda el texto español que ya trae el HTML (es el que leen los buscadores).
+    const has = (k) => T[M.lang]?.[k] !== undefined || T.es[k] !== undefined;
+    root.querySelectorAll('[data-i18n]').forEach((el) => has(el.dataset.i18n) && (el.textContent = M.t(el.dataset.i18n)));
+    root.querySelectorAll('[data-i18n-html]').forEach((el) => has(el.dataset.i18nHtml) && (el.innerHTML = M.t(el.dataset.i18nHtml)));
     root.querySelectorAll('[data-i18n-ph]').forEach((el) => (el.placeholder = M.t(el.dataset.i18nPh)));
   };
   M.setLang = (l) => { localStorage.setItem('lang', l); location.reload(); };
@@ -62,44 +90,89 @@
   // Audio del servidor: con ngrok hay que pedirlo con una cabecera, así que se baja como blob.
   M.audioBlob = async (url) => {
     const full = url.startsWith('http') ? url : window.MUSICALIA_API + url;
-    const r = await fetch(full, { headers: { 'ngrok-skip-browser-warning': '1' } });
+    const headers = { 'ngrok-skip-browser-warning': '1' };
+    if (M.token() && full.startsWith(window.MUSICALIA_API)) headers.Authorization = 'Bearer ' + M.token(); // las muestras solo las oye su dueño
+    const r = await fetch(full, { headers });
     if (!r.ok) throw new Error('audio');
     return r.blob();
   };
 
-  // Reproductor: <div class="player" data-src="..."></div>
+  // Medición propia: solo suma uno al contador del día. Sin cookies ni datos personales.
+  const src = new URLSearchParams(location.search).get('utm_source');
+  if (src) sessionStorage.setItem('origen', src.slice(0, 30));
+  // ?ocasion=cumpleanos|pareja|boda|madre|padre pasa de la página en la que se entra al creador.
+  const ocasion = new URLSearchParams(location.search).get('ocasion');
+  window.OCASION_QS = ['cumpleanos', 'pareja', 'boda', 'madre', 'padre'].includes(ocasion) ? `?ocasion=${ocasion}` : '';
+  M.source = () => sessionStorage.getItem('origen') || '';
+  M.trackOnce = (e, key = e) => {
+    if (sessionStorage.getItem('m:' + key)) return;
+    sessionStorage.setItem('m:' + key, '1');
+    M.api('/api/web/event', { body: { e, s: M.source() } }).catch(() => {});
+  };
+
+  /** Espera a que termine un trabajo. Nunca se queda colgada: avisa si se corta la conexión y sigue intentándolo. */
+  M.waitJob = async (id, onState) => {
+    let fails = 0;
+    while (true) {
+      try {
+        const job = await M.api('/api/web/jobs/' + id);
+        fails = 0;
+        onState?.(job);
+        if (job.status === 'done' || job.status === 'error') return job;
+      } catch (e) {
+        if (e.status === 404 || e.status === 401) return { status: 'lost' };
+        if (++fails >= 2) onState?.({ status: 'offline' });
+      }
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  };
+  M.aheadText = (n) => (n > 1 ? M.t('job.ahead', { n }) : n === 1 ? M.t('job.ahead1') : '');
+
+  // Reproductor. `getBlob` = audio del servidor; con `eager` se descarga ya, para que suene al primer toque en iPhone.
   let current;
-  M.player = (el, src, getBlob) => {
-    el.innerHTML = `<button type="button" aria-label="${M.t('player.play')}">▶</button><div class="bar"><i></i></div><time>0:00</time>`;
+  M.player = (el, src, getBlob, { eager = false, onPlay } = {}) => {
+    el.innerHTML = `<button type="button" aria-label="${M.t('player.play')}">▶</button><div class="bar" role="slider" tabindex="0" aria-label="${M.t('player.seek')}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i></i></div><time>0:00</time>`;
     const btn = el.querySelector('button');
-    const bar = el.querySelector('.bar i');
+    const bar = el.querySelector('.bar');
     const time = el.querySelector('time');
     const audio = new Audio();
     audio.preload = 'none';
-    let loaded = false;
+    let loading;
+    const load = () => (loading ??= (async () => { audio.src = getBlob ? URL.createObjectURL(await getBlob()) : src; })().catch((e) => { loading = null; throw e; }));
     const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-    audio.addEventListener('timeupdate', () => {
-      bar.style.width = (audio.currentTime / (audio.duration || 1)) * 100 + '%';
+    const icon = (playing) => { btn.textContent = playing ? '❚❚' : '▶'; btn.setAttribute('aria-label', M.t(playing ? 'player.pause' : 'player.play')); };
+    const show = () => {
+      bar.firstElementChild.style.width = (audio.currentTime / (audio.duration || 1)) * 100 + '%';
       time.textContent = fmt(audio.currentTime);
-    });
-    audio.addEventListener('ended', () => { btn.textContent = '▶'; });
-    el.querySelector('.bar').addEventListener('click', (ev) => {
+      bar.setAttribute('aria-valuemax', Math.round(audio.duration || 0));
+      bar.setAttribute('aria-valuenow', Math.round(audio.currentTime));
+      bar.setAttribute('aria-valuetext', fmt(audio.currentTime));
+    };
+    audio.addEventListener('timeupdate', show);
+    audio.addEventListener('loadedmetadata', show);
+    audio.addEventListener('play', () => { if (current && current !== audio) current.pause(); current = audio; icon(true); onPlay?.(); });
+    audio.addEventListener('pause', () => icon(false));
+    audio.addEventListener('ended', () => icon(false));
+    bar.addEventListener('click', (ev) => {
       if (!audio.duration) return;
-      const r = ev.currentTarget.getBoundingClientRect();
+      const r = bar.getBoundingClientRect();
       audio.currentTime = ((ev.clientX - r.left) / r.width) * audio.duration;
     });
-    btn.addEventListener('click', async () => {
-      if (!audio.paused) { audio.pause(); btn.textContent = '▶'; return; }
-      if (current && current !== audio) current.pause();
-      current = audio;
-      if (!loaded) {
-        btn.textContent = '…';
-        try { audio.src = getBlob ? URL.createObjectURL(await getBlob()) : src; loaded = true; } catch { btn.textContent = '▶'; return; }
-      }
-      await audio.play().catch(() => {});
-      btn.textContent = '❚❚';
-      document.querySelectorAll('.player button').forEach((b) => { if (b !== btn && b.textContent === '❚❚') b.textContent = '▶'; });
+    bar.addEventListener('keydown', (ev) => {
+      const to = { ArrowRight: audio.currentTime + 5, ArrowUp: audio.currentTime + 5, ArrowLeft: audio.currentTime - 5, ArrowDown: audio.currentTime - 5, Home: 0, End: audio.duration - 1 }[ev.key];
+      if (to === undefined || !audio.duration) return;
+      ev.preventDefault();
+      audio.currentTime = Math.max(0, Math.min(audio.duration, to));
     });
+    btn.addEventListener('click', async () => {
+      if (!audio.paused) return audio.pause();
+      if (!audio.src) {
+        btn.textContent = '…';
+        try { await load(); } catch { icon(false); time.textContent = '—'; return; }
+      }
+      audio.play().catch(() => icon(false)); // si el navegador no deja, el siguiente toque ya suena
+    });
+    if (eager) load().catch(() => {});
     return audio;
   };
 
@@ -119,17 +192,24 @@
     top.className = 'top';
     top.innerHTML = `<div class="wrap">
       <a class="logo" href="${p}index.html" aria-label="MusicalIA Song Maker"><b>Musical<span>IA</span></b><small>SONG MAKER</small></a>
-      <nav><a href="${p}index.html#como" data-i18n="nav.how"></a><a href="${p}index.html#escuchar" data-i18n="nav.samples"></a><a href="${p}precios.html" data-i18n="nav.prices"></a><a href="${p}index.html#preguntas" data-i18n="nav.faq"></a></nav>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu"></button>
+      <nav id="menu"><a href="${p}index.html#como" data-i18n="nav.how"></a><a href="${p}index.html#escuchar" data-i18n="nav.samples"></a><a href="${p}precios.html" data-i18n="nav.prices"></a><a href="${p}index.html#preguntas" data-i18n="nav.faq"></a></nav>
       <button class="lang" type="button">${M.lang === 'es' ? 'EN' : 'ES'}</button>
       <a class="account" href="${p}cuenta.html" data-i18n="${M.token() ? 'nav.account' : 'nav.login'}"></a></div>`;
     top.querySelector('.lang').onclick = () => M.setLang(M.lang === 'es' ? 'en' : 'es');
+    const menu = top.querySelector('.menu');
+    const openMenu = (on) => { top.classList.toggle('open', on); menu.setAttribute('aria-expanded', String(on)); };
+    menu.onclick = () => openMenu(!top.classList.contains('open'));
+    top.querySelectorAll('nav a').forEach((x) => x.addEventListener('click', () => openMenu(false)));
+    top.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && top.classList.contains('open')) { openMenu(false); menu.focus(); } });
     document.body.prepend(top);
     const foot = document.createElement('footer');
     foot.className = 'site';
     foot.innerHTML = `<div class="wrap"><a class="logo" href="${p}index.html"><b>Musical<span>IA</span></b><small>SONG MAKER</small></a>
       <div class="links"><a href="${p}legal/aviso-legal.html" data-i18n="foot.legal"></a><a href="${p}legal/privacidad.html" data-i18n="foot.privacy"></a><a href="${p}legal/cookies.html" data-i18n="foot.cookies"></a><a href="${p}legal/condiciones.html" data-i18n="foot.terms"></a></div>
+      <div class="links occasions">${(window.MUSICALIA_OCCASIONS || []).map((o) => `<a href="${p}${o.url}">${M.lang === 'en' ? o.en : o.es}</a>`).join('')}</div>
       <div data-i18n="foot.made"></div><div>© ${new Date().getFullYear()} MusicalIA · <a href="mailto:${window.MUSICALIA_CONTACT}">${window.MUSICALIA_CONTACT}</a></div></div>`;
     document.body.append(foot);
   }
-  document.addEventListener('DOMContentLoaded', () => { chrome(); M.apply(); document.dispatchEvent(new Event('musicalia:ready')); });
+  document.addEventListener('DOMContentLoaded', () => { chrome(); M.apply(); if (window.OCASION_QS) document.querySelectorAll('a[href="crear.html"]').forEach((a) => (a.href += window.OCASION_QS)); M.trackOnce('visita'); document.dispatchEvent(new Event('musicalia:ready')); });
 })();
