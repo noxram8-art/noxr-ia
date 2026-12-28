@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviso legal · MusicalIA Song Maker</title>
+<meta name="theme-color" content="#120d1d">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/app.css">
+<script src="../config.js"></script>
+<script src="../js/labels.js"></script>
+<script src="../js/common.js"></script>
+</head>
+<body>
+<main class="wrap legal"><section id="texto"></section></main>
+<script>
+document.addEventListener('musicalia:ready', async () => {
+  try { document.querySelector('main').innerHTML = (await MUSICALIA.api('/api/web/legal/aviso-legal')).html; }
+  catch (e) { document.getElementById('texto').innerHTML = '<div class="msg err">' + MUSICALIA.errorText(e) + '</div>'; }
+});
+</script>
+</body>
+</html>

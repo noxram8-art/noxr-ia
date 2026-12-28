@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea tu canción · MusicalIA Song Maker</title>
+<meta name="theme-color" content="#120d1d">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script src="config.js"></script>
+<script src="js/labels.js"></script>
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</head>
+<body>
+<main class="wrap" style="max-width:720px">
+  <section style="padding-top:26px">
+    <h2 data-i18n="c.title"></h2>
+    <div class="progress" id="progress"></div>
+    <div class="panel" id="step"></div>
+  </section>
+</main>
+<script>
+MUSICALIA.add({
+  es: {
+    'c.title': 'Crea su canción', 'c.next': 'Siguiente', 'c.back': 'Atrás',
+    'c.who': '¿Para quién es?', 'c.name': 'Su nombre', 'c.namePh': 'Marta', 'c.occasion': '¿Qué celebráis?',
+    'o.birthday': 'Cumpleaños', 'o.anniversary': 'Aniversario', 'o.love': 'Declaración de amor', 'o.friends': 'Amistad', 'o.joke': 'Broma para el grupo', 'o.thanks': 'Agradecimiento', 'o.wedding': 'Boda', 'o.other': 'Otra cosa',
+    'c.details': 'Tres cosas que la hacen única', 'c.detailsHint': 'Lo que le encanta, su trabajo, sus manías, su mascota… Cuanto más concreto, mejor.',
+    'c.detailPh': 'surf, siempre llega tarde, su perro Toby…', 'c.add': 'Añadir',
+    'c.story': 'Vuestra historia (opcional)', 'c.storyPh': 'Cumple 30 años. Nos conocimos en la playa y siempre lleva la guitarra a todas partes…', 'c.storyHint': 'Un recuerdo, una anécdota o lo que quieres decirle. Máximo 300 letras.',
+    'c.mood': '¿Cómo la quieres?', 'c.voice': 'Voz', 'c.style': 'Estilo de música', 'c.premium': 'PRO',
+    'c.length': 'Duración y forma de pago', 'c.use': '¿Con qué la creas?',
+    'u.free': 'Canción gratis', 'u.freeD': '30 segundos · se escucha en la web', 'u.sub': 'Mi suscripción', 'u.subD': 'Te quedan {n} este mes',
+    'u.gift': 'Canción regalo', 'u.giftD': 'Hasta 2 minutos · descargable',
+    'u.premium': 'Regalo Premium', 'u.premiumD': '2 versiones + vídeo con la letra',
+    'c.phaseV2': 'Cantando la segunda versión…', 'c.phaseVideo': 'Haciendo el vídeo con la letra…', 'err.no_premium': 'No tienes Regalos Premium.',
+    'c.need': 'Para crear más canciones elige un plan:', 'c.prices': 'Ver precios',
+    'c.loginTitle': 'Último paso: entra para guardar tu canción',
+    'c.summary': 'Resumen', 'c.create': 'Crear la canción 🎵',
+    'c.making': 'Componiendo su canción…', 'c.makingSub': 'Escribimos la letra, la cantamos y la mezclamos. Tarda unos 3 minutos: no cierres esta página.',
+    'c.phase1': 'Escribiendo la letra…', 'c.phase2': 'Buscando la melodía…', 'c.phase3': 'Grabando la voz…', 'c.phase4': 'Mezclando…',
+    'err.need_name': 'Escribe su nombre.', 'err.need_details': 'Añade al menos un detalle.',
+    'err.free_used': 'Ya has usado tu canción gratis.', 'err.no_subscription': 'No te quedan canciones de la suscripción este mes.', 'err.no_gift': 'No tienes canciones regalo.',
+    'err.busy': 'Ya estamos haciendo otra canción tuya. Espera a que termine.', 'err.locked': 'Esa voz o estilo es solo para clientes.',
+    'err.lyrics_failed': 'No hemos conseguido una letra buena. Prueba otra vez o cambia algún detalle.', 'err.music_failed': 'El estudio ha fallado al grabar. Prueba otra vez.',
+  },
+  en: {
+    'c.title': 'Create their song', 'c.next': 'Next', 'c.back': 'Back',
+    'c.who': 'Who is it for?', 'c.name': 'Their name', 'c.namePh': 'Marta', 'c.occasion': 'What are you celebrating?',
+    'o.birthday': 'Birthday', 'o.anniversary': 'Anniversary', 'o.love': 'Love declaration', 'o.friends': 'Friendship', 'o.joke': 'A joke for the group', 'o.thanks': 'Thank you', 'o.wedding': 'Wedding', 'o.other': 'Something else',
+    'c.details': 'Three things that make them unique', 'c.detailsHint': 'What they love, their job, their quirks, their pet… The more specific, the better.',
+    'c.detailPh': 'surfing, always late, their dog Toby…', 'c.add': 'Add',
+    'c.story': 'Your story (optional)', 'c.storyPh': 'Turning 30. We met at the beach and they take their guitar everywhere…', 'c.storyHint': 'A memory, an anecdote or what you want to tell them. Up to 300 characters.',
+    'c.mood': 'How should it feel?', 'c.voice': 'Voice', 'c.style': 'Music style', 'c.premium': 'PRO',
+    'c.length': 'Length and payment', 'c.use': 'What do you use?',
+    'u.free': 'Free song', 'u.freeD': '30 seconds · plays on the website', 'u.sub': 'My subscription', 'u.subD': '{n} left this month',
+    'u.gift': 'Gift song', 'u.giftD': 'Up to 2 minutes · downloadable',
+    'u.premium': 'Premium gift', 'u.premiumD': '2 versions + lyric video',
+    'c.phaseV2': 'Singing the second version…', 'c.phaseVideo': 'Making the lyric video…', 'err.no_premium': 'You have no Premium gifts.',
+    'c.need': 'To create more songs choose a plan:', 'c.prices': 'See pricing',
+    'c.loginTitle': 'Last step: sign in to save your song',
+    'c.summary': 'Summary', 'c.create': 'Create the song 🎵',
+    'c.making': 'Composing their song…', 'c.makingSub': 'We write the lyrics, sing them and mix them. It takes about 3 minutes: keep this page open.',
+    'c.phase1': 'Writing the lyrics…', 'c.phase2': 'Finding the melody…', 'c.phase3': 'Recording the voice…', 'c.phase4': 'Mixing…',
+    'err.need_name': 'Write their name.', 'err.need_details': 'Add at least one detail.',
+    'err.free_used': 'You already used your free song.', 'err.no_subscription': 'No subscription songs left this month.', 'err.no_gift': 'You have no gift songs.',
+    'err.busy': 'We are already making another song of yours. Wait for it to finish.', 'err.locked': 'That voice or style is for customers only.',
+    'err.lyrics_failed': 'We could not get good lyrics. Try again or change a detail.', 'err.music_failed': 'The studio failed while recording. Try again.',
+  },
+});
+
+const OCCASIONS = ['birthday', 'anniversary', 'love', 'friends', 'joke', 'thanks', 'wedding', 'other'];
+const MOOD_FOR = { birthday: 'fun', anniversary: 'romantic', love: 'romantic', friends: 'fun', joke: 'fun', thanks: 'romantic', wedding: 'romantic', other: 'fun' };
+const M = MUSICALIA;
+const draft = Object.assign(
+  { name: '', occasion: 'birthday', keywords: [], story: '', moodId: 'fun', voiceId: 'aurora', styleId: 'pop', seconds: 30, kind: 'free' },
+  JSON.parse(sessionStorage.getItem('draft') || '{}'),
+);
+const saveDraft = () => sessionStorage.setItem('draft', JSON.stringify(draft));
+let step = Number(sessionStorage.getItem('draftStep') || 0);
+let cfg = null;
+let me = null;
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const el = () => document.getElementById('step');
+const STEPS = [stepWho, stepDetails, stepStory, stepSound, stepPay];
+
+function progress() {
+  document.getElementById('progress').innerHTML = STEPS.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
+}
+function go(n) {
+  step = Math.max(0, Math.min(STEPS.length - 1, n));
+  sessionStorage.setItem('draftStep', step);
+  saveDraft();
+  progress();
+  STEPS[step]();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nav(onNext, nextLabel = M.t('c.next')) {
+  return `<div class="msg-box"></div><div class="nav-steps">${step ? `<button type="button" class="btn ghost" id="back">${M.t('c.back')}</button>` : ''}<button type="button" class="btn" id="next">${nextLabel}</button></div>`;
+}
+function bindNav(onNext) {
+  document.getElementById('back')?.addEventListener('click', () => go(step - 1));
+  document.getElementById('next').onclick = onNext;
+}
+function error(code) {
+  el().querySelector('.msg-box').innerHTML = `<div class="msg err">${M.t('err.' + code) !== 'err.' + code ? M.t('err.' + code) : M.t('err.generic')}</div>`;
+}
+
+function stepWho() {
+  el().innerHTML = `<h3>${M.t('c.who')}</h3>
+    <label class="f" for="nm">${M.t('c.name')}</label><input class="t" id="nm" maxlength="30" placeholder="${M.t('c.namePh')}" value="${esc(draft.name)}" autocomplete="off">
+    <label class="f">${M.t('c.occasion')}</label>
+    <div class="opts">${OCCASIONS.map((o) => `<button type="button" class="opt${draft.occasion === o ? ' on' : ''}" data-o="${o}"><b>${M.t('o.' + o)}</b></button>`).join('')}</div>
+    ${nav()}`;
+  el().querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => {
+    draft.occasion = b.dataset.o;
+    draft.moodId = MOOD_FOR[draft.occasion];
+    el().querySelectorAll('[data-o]').forEach((x) => x.classList.toggle('on', x === b));
+  }));
+  bindNav(() => {
+    draft.name = el().querySelector('#nm').value.trim();
+    if (!draft.name) return error('need_name');
+    go(1);
+  });
+}
+
+function stepDetails() {
+  const render = () => {
+    el().querySelector('.chips').innerHTML = draft.keywords.map((k, i) => `<span class="chip">${esc(k)}<button type="button" data-i="${i}" aria-label="x">×</button></span>`).join('');
+    el().querySelectorAll('.chip button').forEach((b) => (b.onclick = () => { draft.keywords.splice(Number(b.dataset.i), 1); render(); }));
+  };
+  el().innerHTML = `<h3>${M.t('c.details')}</h3><p class="hint">${M.t('c.detailsHint')}</p>
+    <form class="row" style="margin-top:14px"><input class="t" id="kw" maxlength="40" placeholder="${M.t('c.detailPh')}" autocomplete="off"><button class="btn small">${M.t('c.add')}</button></form>
+    <div class="chips"></div>${nav()}`;
+  const add = () => {
+    const input = el().querySelector('#kw');
+    for (const part of input.value.split(',').map((s) => s.trim()).filter(Boolean)) if (draft.keywords.length < 5) draft.keywords.push(part.slice(0, 40));
+    input.value = '';
+    render();
+  };
+  el().querySelector('form').onsubmit = (ev) => { ev.preventDefault(); add(); };
+  render();
+  bindNav(() => {
+    add();
+    if (!draft.keywords.length) return error('need_details');
+    go(2);
+  });
+}
+
+function stepStory() {
+  el().innerHTML = `<h3>${M.t('c.story')}</h3>
+    <textarea class="t" id="st" maxlength="260" placeholder="${M.t('c.storyPh')}">${esc(draft.story)}</textarea>
+    <p class="hint">${M.t('c.storyHint')}</p>${nav()}`;
+  bindNav(() => { draft.story = el().querySelector('#st').value.trim(); go(3); });
+}
+
+function optionList(group, items, selected, locked) {
+  return `<div class="opts">${items.map((x) => {
+    const isLocked = locked && x.premium;
+    return `<button type="button" class="opt${x.id === selected ? ' on' : ''}" data-g="${group}" data-id="${x.id}" ${isLocked ? 'disabled' : ''}>
+      ${isLocked ? `<span class="lock">${M.t('c.premium')}</span>` : ''}<span class="e">${window.EMOJI?.[group]?.[x.id] ?? ''}</span><b>${esc(M.label(group, x.id).split(' · ')[0])}</b>
+      ${M.label(group, x.id).includes(' · ') ? `<small>${esc(M.label(group, x.id).split(' · ')[1])}</small>` : ''}</button>`;
+  }).join('')}</div>`;
+}
+
+async function stepSound() {
+  cfg ??= await M.api('/api/web/config').catch(() => null);
+  if (!cfg) { el().innerHTML = `<div class="msg err">${M.t('err.offline')}</div>`; return; }
+  me ??= M.token() ? await M.api('/api/web/me').catch(() => null) : null;
+  const paid = me && (me.subActive || me.giftCredits > 0 || me.premiumCredits > 0);
+  el().innerHTML = `<h3>${M.t('c.mood')}</h3>${optionList('moods', cfg.moods, draft.moodId, false)}
+    <h3 style="margin-top:22px">${M.t('c.voice')}</h3>${optionList('voices', cfg.voices, draft.voiceId, !paid)}
+    <h3 style="margin-top:22px">${M.t('c.style')}</h3>${optionList('styles', cfg.styles, draft.styleId, !paid)}${nav()}`;
+  el().querySelectorAll('.opt[data-g]').forEach((b) => (b.onclick = () => {
+    const key = { moods: 'moodId', voices: 'voiceId', styles: 'styleId' }[b.dataset.g];
+    draft[key] = b.dataset.id;
+    el().querySelectorAll(`.opt[data-g="${b.dataset.g}"]`).forEach((x) => x.classList.toggle('on', x === b));
+  }));
+  bindNav(() => go(4));
+}
+
+async function stepPay() {
+  if (!M.token()) {
+    el().innerHTML = `<h3>${M.t('c.loginTitle')}</h3><div id="login"></div><div class="nav-steps"><button type="button" class="btn ghost" id="back">${M.t('c.back')}</button></div>`;
+    document.getElementById('back').onclick = () => go(step - 1);
+    mountLogin(document.getElementById('login'), async () => { me = null; await M.api('/api/web/me').then((m) => (me = m)); stepPay(); });
+    return;
+  }
+  cfg ??= await M.api('/api/web/config').catch(() => null);
+  try { me = await M.api('/api/web/me'); } catch (e) { el().innerHTML = `<div class="msg err">${M.errorText(e)}</div>`; return; }
+  const uses = [];
+  if (me.freeLeft > 0) uses.push({ kind: 'free', t: M.t('u.free'), d: M.t('u.freeD'), seconds: [30] });
+  if (me.subActive && me.monthLeft > 0) uses.push({ kind: 'sub', t: M.t('u.sub'), d: M.t('u.subD', { n: me.monthLeft }), seconds: cfg.plans.sub.seconds });
+  if (me.giftCredits > 0) uses.push({ kind: 'gift', t: M.t('u.gift'), d: M.t('u.giftD'), seconds: cfg.plans.gift.seconds });
+  if (me.premiumCredits > 0) uses.push({ kind: 'premium', t: M.t('u.premium'), d: M.t('u.premiumD'), seconds: cfg.plans.premium.seconds });
+  if (!uses.length) {
+    el().innerHTML = `<h3>${M.t('c.length')}</h3><p>${M.t('c.need')}</p><a class="btn block" href="precios.html">${M.t('c.prices')}</a>
+      <div class="nav-steps"><button type="button" class="btn ghost" id="back">${M.t('c.back')}</button></div>`;
+    sessionStorage.setItem('afterLogin', 'crear.html');
+    document.getElementById('back').onclick = () => go(step - 1);
+    return;
+  }
+  if (!uses.some((u) => u.kind === draft.kind)) draft.kind = uses.find((u) => u.kind !== 'free')?.kind ?? uses[0].kind;
+  // La canción gratis solo con voces y estilos básicos.
+  if (draft.kind === 'free') {
+    if (cfg.voices.find((v) => v.id === draft.voiceId)?.premium) draft.voiceId = 'aurora';
+    if (cfg.styles.find((v) => v.id === draft.styleId)?.premium) draft.styleId = 'pop';
+  }
+  const use = uses.find((u) => u.kind === draft.kind);
+  if (!use.seconds.includes(draft.seconds)) draft.seconds = use.seconds.at(-1) >= 60 ? 60 : use.seconds[0];
+  const summary = `<b>${esc(draft.name)}</b> · ${M.t('o.' + draft.occasion)}<br>${draft.keywords.map(esc).join(', ')}<br>${esc(M.label('moods', draft.moodId))} · ${esc(M.label('voices', draft.voiceId).split(' · ')[0])} · ${esc(M.label('styles', draft.styleId))}`;
+  el().innerHTML = `<h3>${M.t('c.use')}</h3>
+    <div class="opts">${uses.map((u) => `<button type="button" class="opt${u.kind === draft.kind ? ' on' : ''}" data-k="${u.kind}"><b>${u.t}</b><small>${u.d}</small></button>`).join('')}</div>
+    <h3 style="margin-top:22px">${M.t('c.length')}</h3>
+    <div class="opts">${use.seconds.map((s) => `<button type="button" class="opt${s === draft.seconds ? ' on' : ''}" data-s="${s}"><b>${s >= 60 ? (s / 60).toString().replace('.', ',') + ' min' : s + ' s'}</b></button>`).join('')}</div>
+    <div class="card" style="margin-top:22px"><small class="hint">${M.t('c.summary')}</small><p style="margin:6px 0 0">${summary}</p></div>
+    ${nav(null, M.t('c.create'))}`;
+  el().querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => { draft.kind = b.dataset.k; stepPay(); }));
+  el().querySelectorAll('[data-s]').forEach((b) => (b.onclick = () => { draft.seconds = Number(b.dataset.s); stepPay(); }));
+  bindNav(create);
+}
+
+async function create() {
+  saveDraft();
+  const description = [M.t('o.' + draft.occasion), draft.story].filter(Boolean).join('. ').slice(0, 300);
+  let jobId;
+  try {
+    ({ jobId } = await M.api('/api/web/songs', {
+      body: { kind: draft.kind, name: draft.name, keywords: draft.keywords, description, moodId: draft.moodId, voiceId: draft.voiceId, styleId: draft.styleId, melodyId: 'anthem', lang: M.lang, seconds: draft.seconds },
+    }));
+  } catch (e) { return error(e.code); }
+  document.getElementById('progress').innerHTML = '';
+  el().innerHTML = `<div class="making"><div class="eq"><i></i><i></i><i></i><i></i><i></i></div><h3>${M.t('c.making')}</h3><p class="hint">${M.t('c.makingSub')}</p><p id="phase" style="font-weight:700;margin-top:18px"></p><div class="msg-box"></div></div>`;
+  const phases = ['c.phase1', 'c.phase2', 'c.phase3', 'c.phase4'];
+  const t0 = Date.now();
+  let lastStep = '';
+  while (true) {
+    const secs = (Date.now() - t0) / 1000;
+    const ph = lastStep === 'video' ? 'c.phaseVideo' : lastStep === 'song2' ? 'c.phaseV2' : phases[Math.min(3, Math.floor(secs / 45))];
+    document.getElementById('phase').textContent = M.t(ph);
+    await new Promise((r) => setTimeout(r, 3000));
+    let job;
+    try { job = await M.api('/api/web/jobs/' + jobId); } catch { continue; }
+    lastStep = job.step;
+    if (job.status === 'done') {
+      sessionStorage.removeItem('draft');
+      sessionStorage.removeItem('draftStep');
+      location.href = 'cancion.html?id=' + job.songId + '&nueva=1';
+      return;
+    }
+    if (job.status === 'error') {
+      el().querySelector('.msg-box').innerHTML = `<div class="msg err">${M.t('err.' + job.error) !== 'err.' + job.error ? M.t('err.' + job.error) : M.t('err.generic')}</div><button class="btn block" onclick="go(4)">${M.t('c.back')}</button>`;
+      el().querySelector('.eq').remove();
+      return;
+    }
+  }
+}
+
+document.addEventListener('musicalia:ready', () => go(step));
+</script>
+</body>
+</html>
