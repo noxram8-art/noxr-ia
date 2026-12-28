@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una canción para ti · MusicalIA Song Maker</title>
+<meta name="description" content="Alguien ha creado una canción solo para ti con MusicalIA.">
+<meta property="og:title" content="Tienes una canción 🎵">
+<meta property="og:description" content="Alguien ha creado una canción solo para ti.">
+<meta name="theme-color" content="#120d1d">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script src="config.js"></script>
+<script src="js/labels.js"></script>
+<script src="js/common.js"></script>
+</head>
+<body>
+<main class="wrap" style="max-width:720px" id="box"></main>
+<script>
+MUSICALIA.add({
+  es: {
+    'so.for': 'Una canción para {name}', 'so.ready': '¡Su canción está lista! 🎉', 'so.lyrics': 'Letra',
+    'so.download': 'Descargar MP3', 'so.share': 'Compartir enlace', 'so.copied': 'Enlace copiado. Pégalo en WhatsApp.',
+    'so.preview': 'Es tu canción gratis: se escucha aquí. Para descargarla y compartirla, crea la siguiente como canción regalo o con la suscripción.',
+    'so.upgrade': 'Ver precios', 'so.mine': 'Crea una canción para alguien especial', 'so.cta': 'Crear una canción',
+    'so.notFound': 'No encontramos esta canción. Puede que el enlace esté incompleto.', 'so.report': 'Denunciar contenido inapropiado',
+    'so.shareText': 'Te he hecho una canción 🎵',
+    'so.versions': 'Elige tu versión', 'so.versionsSub': 'Escucha las dos y quédate con la que más te guste. Es la que verá quien reciba el enlace.',
+    'so.version': 'Versión {n}', 'so.revised': 'Letra cambiada', 'so.chosen': 'Elegida ✓', 'so.choose': 'Elegir esta',
+    'so.video': 'Vídeo con la letra', 'so.videoSub': 'Vertical, listo para WhatsApp, Instagram o TikTok.', 'so.videoDl': 'Descargar vídeo',
+    'so.revise': 'Cambiar la letra (1 cambio gratis)', 'so.reviseSub': 'Corrige lo que quieras y la volvemos a cantar. Tarda unos minutos.',
+    'so.reviseGo': 'Volver a cantar con esta letra', 'so.reviseWork': 'Cantando tu nueva letra… no cierres la página.', 'so.reviseErr': 'No se pudo cambiar la letra. No se ha gastado tu cambio.',
+  },
+  en: {
+    'so.for': 'A song for {name}', 'so.ready': 'Their song is ready! 🎉', 'so.lyrics': 'Lyrics',
+    'so.download': 'Download MP3', 'so.share': 'Share link', 'so.copied': 'Link copied. Paste it in WhatsApp.',
+    'so.preview': 'This is your free song: it plays here. To download and share, create the next one as a gift song or with the subscription.',
+    'so.upgrade': 'See pricing', 'so.mine': 'Create a song for someone special', 'so.cta': 'Create a song',
+    'so.notFound': 'We could not find this song. The link may be incomplete.', 'so.report': 'Report inappropriate content',
+    'so.shareText': 'I made you a song 🎵',
+    'so.versions': 'Pick your version', 'so.versionsSub': 'Listen to both and keep your favourite. It is the one people see from your link.',
+    'so.version': 'Version {n}', 'so.revised': 'Lyrics changed', 'so.chosen': 'Chosen ✓', 'so.choose': 'Choose this one',
+    'so.video': 'Lyric video', 'so.videoSub': 'Vertical, ready for WhatsApp, Instagram or TikTok.', 'so.videoDl': 'Download video',
+    'so.revise': 'Change the lyrics (1 free change)', 'so.reviseSub': 'Fix anything you want and we sing it again. It takes a few minutes.',
+    'so.reviseGo': 'Sing it again with these lyrics', 'so.reviseWork': 'Singing your new lyrics… keep this page open.', 'so.reviseErr': 'The lyrics could not be changed. Your change was not used.',
+  },
+});
+const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+async function download(M, url, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(await M.audioBlob(url));
+  a.download = name;
+  a.click();
+}
+async function load() {
+  const M = MUSICALIA;
+  const box = document.getElementById('box');
+  const q = new URLSearchParams(location.search);
+  let s;
+  try { s = await M.api('/api/web/song/' + encodeURIComponent(q.get('id') || '')); }
+  catch (e) { box.innerHTML = `<section><div class="msg err">${e.code === 'not_found' ? M.t('so.notFound') : M.errorText(e)}</div><a class="btn" href="crear.html">${M.t('so.cta')}</a></section>`; return; }
+  document.title = `${s.title} · MusicalIA`;
+  let blob;
+  const getBlob = async () => (blob ??= await M.audioBlob(s.audioUrl));
+  const versions = s.mine && s.versions?.length > 1 ? s.versions : [];
+  box.innerHTML = `
+    <section class="song-hero">
+      ${q.get('nueva') ? `<div class="msg ok">${M.t('so.ready')}</div>` : ''}
+      ${s.forName ? `<div class="for">${esc(M.t('so.for', { name: s.forName }))}</div>` : ''}
+      <h1>${esc(s.title)}</h1>
+      <div class="player" id="pl"></div>
+      <div class="actions">
+        ${s.download ? `<button class="btn" id="dl">${M.t('so.download')}</button><button class="btn ghost" id="sh">${M.t('so.share')}</button>` : ''}
+      </div>
+      ${s.download ? '' : `<div class="msg info">${M.t('so.preview')} <a href="precios.html">${M.t('so.upgrade')}</a></div>`}
+      <div id="msg"></div>
+    </section>
+    ${versions.length ? `<section class="card" style="padding:24px"><h3 style="margin-top:0">${M.t('so.versions')}</h3><p class="hint">${M.t('so.versionsSub')}</p>
+      <div class="versions">${versions.map((v, i) => `<div class="version${i === s.chosen ? ' on' : ''}"><b>${M.t('so.version', { n: i + 1 })}${v.revised ? ` · ${M.t('so.revised')}` : ''}</b><div class="player" data-v="${i}"></div>
+        ${i === s.chosen ? `<span class="badge">${M.t('so.chosen')}</span>` : `<button class="btn ghost" data-choose="${i}">${M.t('so.choose')}</button>`}</div>`).join('')}</div></section>` : ''}
+    ${s.videoUrl ? `<section class="card" style="padding:24px"><h3 style="margin-top:0">${M.t('so.video')}</h3><p class="hint">${M.t('so.videoSub')}</p>
+      <video id="vid" class="lyric-video" controls playsinline preload="none"></video>
+      <div class="actions"><button class="btn" id="vdl">${M.t('so.videoDl')}</button></div></section>` : ''}
+    <section class="card" style="padding:24px"><h3 style="margin-top:0">${M.t('so.lyrics')}</h3><div class="lyrics">${M.lyricsHtml(s.lyrics)}</div>
+      ${s.mine && s.revisionsLeft > 0 ? `<details class="revise"><summary>${M.t('so.revise')}</summary><p class="hint">${M.t('so.reviseSub')}</p>
+        <textarea id="newLyrics" rows="14">${esc(s.lyrics)}</textarea><button class="btn block" id="rev">${M.t('so.reviseGo')}</button><div id="revMsg"></div></details>` : ''}</section>
+    <section style="text-align:center"><h3>${M.t('so.mine')}</h3><a class="btn" href="crear.html">${M.t('so.cta')}</a>
+      <p class="hint" style="margin-top:20px"><a href="mailto:${window.MUSICALIA_CONTACT}?subject=${encodeURIComponent('Denuncia canción ' + s.id)}">${M.t('so.report')}</a></p></section>`;
+  M.player(document.getElementById('pl'), null, getBlob);
+  box.querySelectorAll('.player[data-v]').forEach((el) => {
+    const v = versions[Number(el.dataset.v)];
+    let b;
+    M.player(el, null, async () => (b ??= await M.audioBlob(v.audioUrl)));
+  });
+  box.querySelectorAll('[data-choose]').forEach((btn) => (btn.onclick = async () => {
+    btn.disabled = true;
+    try { await M.api(`/api/web/song/${s.id}/choose`, { body: { version: Number(btn.dataset.choose) } }); load(); }
+    catch (e) { btn.disabled = false; document.getElementById('msg').innerHTML = `<div class="msg err">${M.errorText(e)}</div>`; }
+  }));
+  const vid = document.getElementById('vid');
+  if (vid) M.audioBlob(s.videoUrl).then((b) => { vid.src = URL.createObjectURL(b); }).catch(() => {});
+  document.getElementById('vdl')?.addEventListener('click', () => download(M, s.videoUrl, s.videoName || 'video.mp4'));
+  document.getElementById('dl')?.addEventListener('click', async () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(await getBlob());
+    a.download = s.fileName || 'cancion.mp3';
+    a.click();
+  });
+  document.getElementById('sh')?.addEventListener('click', async () => {
+    const url = location.origin + location.pathname + '?id=' + s.id;
+    if (navigator.share) { try { await navigator.share({ title: s.title, text: M.t('so.shareText'), url }); return; } catch {} }
+    await navigator.clipboard?.writeText(url);
+    document.getElementById('msg').innerHTML = `<div class="msg ok">${M.t('so.copied')}</div>`;
+  });
+  document.getElementById('rev')?.addEventListener('click', async (ev) => {
+    const out = document.getElementById('revMsg');
+    ev.target.disabled = true;
+    let jobId;
+    try { ({ jobId } = await M.api(`/api/web/song/${s.id}/revise`, { body: { lyrics: document.getElementById('newLyrics').value } })); }
+    catch (e) { ev.target.disabled = false; out.innerHTML = `<div class="msg err">${M.errorText(e)}</div>`; return; }
+    out.innerHTML = `<div class="msg info">${M.t('so.reviseWork')}</div>`;
+    while (true) {
+      await new Promise((r) => setTimeout(r, 4000));
+      let job;
+      try { job = await M.api('/api/web/jobs/' + jobId); } catch { continue; }
+      if (job.status === 'done') { location.href = `cancion.html?id=${s.id}&nueva=1`; return; }
+      if (job.status === 'error') { out.innerHTML = `<div class="msg err">${M.t('so.reviseErr')}</div>`; return; }
+    }
+  });
+}
+document.addEventListener('musicalia:ready', load);
+</script>
+</body>
+</html>

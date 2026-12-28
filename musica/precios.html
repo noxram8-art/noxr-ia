@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios · MusicalIA Song Maker</title>
+<meta name="theme-color" content="#120d1d">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script src="config.js"></script>
+<script src="js/labels.js"></script>
+<script src="js/common.js"></script>
+<script src="js/plans.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <section>
+    <h2 data-i18n="pp.title"></h2>
+    <p class="sub" data-i18n="pp.sub"></p>
+    <div id="pmsg"></div>
+    <div class="grid c4" id="prices"></div>
+    <label class="waiver"><input type="checkbox" id="waiver"><span data-i18n-html="pl.waiver"></span></label>
+    <div id="buyMsg"></div>
+    <p class="hint" id="mode"></p>
+    <p class="hint" data-i18n="pp.vat"></p>
+  </section>
+</main>
+<script>
+MUSICALIA.add({
+  es: { 'pp.title': 'Elige cómo quieres crear', 'pp.sub': 'Sin anuncios. Precios con IVA incluido.', 'pp.vat': 'Pago seguro con Stripe. Puedes cancelar la suscripción en cualquier momento desde tu cuenta.', 'pp.cancel': 'Pago cancelado. No se ha cobrado nada.' },
+  en: { 'pp.title': 'Choose how you want to create', 'pp.sub': 'No ads. Prices include VAT.', 'pp.vat': 'Secure payment with Stripe. Cancel your subscription anytime from your account.', 'pp.cancel': 'Payment cancelled. Nothing was charged.' },
+});
+document.addEventListener('musicalia:ready', async () => {
+  const M = MUSICALIA;
+  const cfg = await renderPlans(document.getElementById('prices'));
+  const q = new URLSearchParams(location.search);
+  if (q.get('pago') === 'cancelado') document.getElementById('pmsg').innerHTML = `<div class="msg info">${M.t('pp.cancel')}</div>`;
+  const mode = document.getElementById('mode');
+  if (cfg?.payments === 'demo') mode.textContent = M.t('pl.demo');
+  if (cfg?.payments === 'off') mode.textContent = M.t('pl.off');
+  if (q.get('comprar')) {
+    document.getElementById('waiver').closest('label').scrollIntoView({ block: 'center' });
+    document.querySelector(`[data-buy="${q.get('comprar')}"]`)?.focus();
+  }
+});
+</script>
+</body>
+</html>

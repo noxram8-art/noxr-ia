@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi cuenta · MusicalIA Song Maker</title>
+<meta name="theme-color" content="#120d1d">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script src="config.js"></script>
+<script src="js/labels.js"></script>
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</head>
+<body>
+<main class="wrap" style="max-width:760px">
+  <section id="box"></section>
+</main>
+<script>
+MUSICALIA.add({
+  es: {
+    'ac.title': 'Mi cuenta', 'ac.free': 'Canción gratis', 'ac.month': 'Canciones este mes', 'ac.gifts': 'Canciones regalo', 'ac.premium': 'Regalos Premium',
+    'ac.subOn': 'Suscripción activa hasta el {d}.', 'ac.subEnd': 'Suscripción cancelada: sigue activa hasta el {d}.', 'ac.subOff': 'No tienes suscripción.',
+    'ac.create': 'Crear una canción', 'ac.prices': 'Ver precios', 'ac.manage': 'Gestionar suscripción y facturas', 'ac.logout': 'Salir',
+    'ac.songs': 'Mis canciones', 'ac.none': 'Todavía no has creado ninguna canción.', 'ac.paid': '¡Pago recibido! Ya puedes crear tu canción.',
+    'ac.paidWait': 'Estamos confirmando el pago con el banco…', 'ac.cancelled': 'Listo: tu suscripción no se renovará.',
+    'k.free': 'gratis', 'k.sub': 'suscripción', 'k.gift': 'regalo', 'k.premium': 'Premium', 'err.no_billing': 'No hay ninguna suscripción que gestionar.',
+  },
+  en: {
+    'ac.title': 'My account', 'ac.free': 'Free song', 'ac.month': 'Songs this month', 'ac.gifts': 'Gift songs', 'ac.premium': 'Premium gifts',
+    'ac.subOn': 'Subscription active until {d}.', 'ac.subEnd': 'Subscription cancelled: active until {d}.', 'ac.subOff': 'You have no subscription.',
+    'ac.create': 'Create a song', 'ac.prices': 'See pricing', 'ac.manage': 'Manage subscription and invoices', 'ac.logout': 'Sign out',
+    'ac.songs': 'My songs', 'ac.none': 'You have not created any songs yet.', 'ac.paid': 'Payment received! You can create your song now.',
+    'ac.paidWait': 'Confirming the payment with the bank…', 'ac.cancelled': 'Done: your subscription will not renew.',
+    'k.free': 'free', 'k.sub': 'subscription', 'k.gift': 'gift', 'k.premium': 'Premium', 'err.no_billing': 'There is no subscription to manage.',
+  },
+});
+document.addEventListener('musicalia:ready', async () => {
+  const M = MUSICALIA;
+  const box = document.getElementById('box');
+  if (!M.token()) {
+    box.innerHTML = '<div class="panel" id="login" style="max-width:520px;margin:auto"></div>';
+    return mountLogin(document.getElementById('login'), () => location.reload());
+  }
+  const q = new URLSearchParams(location.search);
+  let me;
+  try { me = await M.api('/api/web/me'); } catch (e) {
+    if (e.status === 401) return location.reload();
+    box.innerHTML = `<div class="msg err">${M.errorText(e)}</div>`; return;
+  }
+  // Tras pagar, el aviso de Stripe puede tardar unos segundos.
+  if (q.get('pago') === 'ok') {
+    if (q.get('session_id')) {
+      await M.api('/api/web/checkout/confirm', { body: { session: q.get('session_id') } }).catch(() => {});
+      me = await M.api('/api/web/me');
+    }
+    for (let i = 0; i < 10 && !me.subActive && !me.giftCredits && !me.premiumCredits; i++) {
+      box.innerHTML = `<div class="msg info">${M.t('ac.paidWait')}</div>`;
+      await new Promise((r) => setTimeout(r, 2000));
+      me = await M.api('/api/web/me');
+    }
+  }
+  const date = (s) => new Date(s).toLocaleDateString(M.lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const esc = (s) => String(s ?? '').replace(/[<>&"]/g, '');
+  const sub = me.subActive ? M.t(me.subCancelAtEnd ? 'ac.subEnd' : 'ac.subOn', { d: date(me.subUntil) }) : M.t('ac.subOff');
+  box.innerHTML = `
+    ${q.get('pago') === 'ok' && (me.subActive || me.giftCredits || me.premiumCredits) ? `<div class="msg ok">${M.t('ac.paid')}</div>` : ''}
+    ${q.get('baja') === 'ok' ? `<div class="msg ok">${M.t('ac.cancelled')}</div>` : ''}
+    <h2>${M.t('ac.title')}</h2><p class="sub">${esc(me.email)}</p>
+    <div class="stats">
+      <div class="stat"><b>${me.freeLeft}</b><span>${M.t('ac.free')}</span></div>
+      <div class="stat"><b>${me.subActive ? me.monthLeft : '—'}</b><span>${M.t('ac.month')}</span></div>
+      <div class="stat"><b>${me.giftCredits}</b><span>${M.t('ac.gifts')}</span></div>
+      <div class="stat"><b>${me.premiumCredits ?? 0}</b><span>${M.t('ac.premium')}</span></div>
+    </div>
+    <p>${sub}</p><div id="msg"></div>
+    <div class="actions">
+      <a class="btn" href="crear.html">${M.t('ac.create')}</a>
+      ${me.subActive && me.canManageBilling ? `<button class="btn ghost" id="manage">${M.t('ac.manage')}</button>` : `<a class="btn ghost" href="precios.html">${M.t('ac.prices')}</a>`}
+    </div>
+    <h3 style="margin-top:30px">${M.t('ac.songs')}</h3>
+    <div class="songs">${me.songs.length ? me.songs.map((s) => `<a href="cancion.html?id=${s.id}"><span>${esc(s.title)}${s.forName ? ` <small>· ${esc(s.forName)}</small>` : ''}</span><small>${s.seconds} s · ${M.t('k.' + s.kind)}</small></a>`).join('') : `<p class="hint">${M.t('ac.none')}</p>`}</div>
+    <p style="margin-top:30px"><button class="btn ghost small" id="out">${M.t('ac.logout')}</button></p>`;
+  document.getElementById('out').onclick = M.logout;
+  const manage = document.getElementById('manage');
+  if (manage) manage.onclick = async () => {
+    try { location.href = (await M.api('/api/web/portal', { body: {} })).url; }
+    catch (e) { document.getElementById('msg').innerHTML = `<div class="msg err">${M.errorText(e)}</div>`; }
+  };
+});
+</script>
+</body>
+</html>
