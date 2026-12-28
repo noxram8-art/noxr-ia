@@ -193,3 +193,44 @@ section, [id] { scroll-margin-top: 72px; }
 .revise summary { cursor: pointer; font-weight: 700; color: var(--pink); }
 .revise textarea { width: 100%; margin: 10px 0; font: inherit; color: inherit; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
 .price .amount:has(s) small { display: block; margin-top: 4px; }
+
+/* Menú en el móvil */
+.menu { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 99px; padding: 9px 13px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.top .lang, .top .account { min-height: 40px; display: inline-flex; align-items: center; }
+@media (max-width: 819px) {
+  .top .wrap { flex-wrap: wrap; gap: 8px; }
+  .top nav { order: 9; flex-basis: 100%; flex-direction: column; gap: 0; padding-bottom: 10px; }
+  .top.open nav { display: flex; }
+  .top nav a { padding: 13px 4px; border-top: 1px solid var(--line); font-size: 17px; }
+}
+@media (min-width: 820px) { .menu { display: none; } }
+@media (max-width: 380px) { .top .logo b { font-size: 19px; } .menu, .top .lang, .top .account { padding-inline: 10px; font-size: 13px; } }
+
+/* Foco visible con teclado */
+:focus-visible { outline: 3px solid var(--pink2); outline-offset: 3px; }
+[tabindex='-1']:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+h1.page { font-size: clamp(30px, 7vw, 44px); letter-spacing: -0.8px; line-height: 1.1; margin: 0 0 10px; }
+h2.small { font-size: 21px; letter-spacing: -0.3px; margin: 0 0 6px; }
+.promise { color: var(--muted); margin: 0; }
+p.f { font-weight: 700; margin: 16px 0 8px; }
+.player .bar { height: 10px; }
+.card.block { padding: 24px; margin-bottom: 18px; }
+.links.occasions:empty { display: none; }
+
+/* Oferta en la página de la muestra */
+.offer { border-color: var(--pink); padding: 24px; margin-bottom: 18px; }
+.offer fieldset { border: 0; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+.pick { display: flex; gap: 12px; align-items: flex-start; background: var(--bg2); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; }
+.pick:has(input:checked) { border-color: var(--pink); background: rgba(255, 93, 162, 0.12); }
+.pick input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; accent-color: var(--pink); }
+.pick small { display: block; color: var(--muted); margin-top: 2px; font-size: 14px; }
+
+/* Planes: la suscripción, al final y en pequeño */
+.link { background: none; border: 0; color: var(--pink2); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; padding: 8px; }
+.plans .btn { margin-top: auto; }
+.sub-plan { background: transparent; }
+.sub-plan h3 { font-size: 16px; } .sub-plan h3 small { color: var(--muted); font-weight: 600; }
+.sub-plan ul { font-size: 14px; margin: 4px 0; }
+@media (min-width: 760px) { .sub-plan { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; } .sub-plan .btn { margin: 0; flex: none; } }

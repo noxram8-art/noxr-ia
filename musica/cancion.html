@@ -4,131 +4,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Una canción para ti · MusicalIA Song Maker</title>
+<!-- seo -->
 <meta name="description" content="Alguien ha creado una canción solo para ti con MusicalIA.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MusicalIA Song Maker">
+<meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Tienes una canción 🎵">
-<meta property="og:description" content="Alguien ha creado una canción solo para ti.">
+<meta property="og:description" content="Alguien ha creado una canción solo para ti con MusicalIA.">
+<meta property="og:image" content="https://noxram8-art.github.io/noxr-ia/musica/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MusicalIA: una canción con su nombre. Escúchala antes de pagar.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#120d1d">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/app.css">
 <script src="config.js"></script>
 <script src="js/labels.js"></script>
 <script src="js/common.js"></script>
+<script src="js/login.js"></script>
 </head>
 <body>
 <main class="wrap" style="max-width:720px" id="box"></main>
 <script>
 MUSICALIA.add({
   es: {
-    'so.for': 'Una canción para {name}', 'so.ready': '¡Su canción está lista! 🎉', 'so.lyrics': 'Letra',
+    'so.for': 'Una canción para {name}', 'so.ready': '¡Su canción está lista! 🎉', 'so.sampleReady': '¡Ya puedes escucharla! 🎉', 'so.lyrics': 'Letra',
     'so.download': 'Descargar MP3', 'so.share': 'Compartir enlace', 'so.copied': 'Enlace copiado. Pégalo en WhatsApp.',
-    'so.preview': 'Es tu canción gratis: se escucha aquí. Para descargarla y compartirla, crea la siguiente como canción regalo o con la suscripción.',
-    'so.upgrade': 'Ver precios', 'so.mine': 'Crea una canción para alguien especial', 'so.cta': 'Crear una canción',
-    'so.notFound': 'No encontramos esta canción. Puede que el enlace esté incompleto.', 'so.report': 'Denunciar contenido inapropiado',
+    'so.free': 'Esta canción se escucha aquí, sin descarga.',
+    'so.preview': 'Estás oyendo {n} segundos. La canción completa ya está hecha: dura unos {len}.',
+    'so.like': '¿Te gusta? Llévatela entera', 'so.likeSub': 'Se desbloquea esta misma canción, tal como la has oído.',
+    'so.gift': 'Canción completa', 'so.giftD': 'Descarga en MP3, página para regalar con la letra y 1 cambio de letra.',
+    'so.premium': 'Regalo Premium', 'so.premiumD': 'Lo anterior y, además, una segunda versión con otra música y un vídeo vertical con la letra.',
+    'so.buyGift': 'Quiero la canción completa · {p}', 'so.buyPremium': 'Quiero el Regalo Premium · {p}', 'so.once': 'Un solo pago, IVA incluido. Pago seguro con Stripe.',
+    'so.waiver': 'Quiero recibir la canción ya. Acepto las <a href="legal/condiciones.html" target="_blank">condiciones de venta</a> y sé que, al ser contenido digital que se entrega al momento, pierdo el derecho de desistimiento en cuanto se desbloquea.',
+    'so.needWaiver': 'Marca la casilla de las condiciones para continuar.',
+    'so.useGift': 'Usar mi Canción regalo ya pagada', 'so.usePremium': 'Usar mi Regalo Premium ya pagado',
+    'so.keep': 'La guardamos hasta el {d}. Si no la compras, se borra.', 'so.cancelled': 'Pago cancelado. No se ha cobrado nada y tu canción sigue aquí.',
+    'so.confirming': 'Estamos confirmando el pago…', 'so.slow': 'El pago está tardando en confirmarse. No pagues otra vez: en cuanto se confirme, la canción se desbloquea sola.',
+    'so.refunded': 'El pago de esta canción se ha devuelto, así que solo puedes oír la muestra.',
+    'so.private': 'Esta canción todavía es privada. Si es tuya, entra con tu email para escucharla.',
+    'so.mine': 'Crea una canción para alguien especial', 'so.cta': 'Crear una canción',
+    'so.notFound': 'No encontramos esta canción. Puede que el enlace esté incompleto o que la muestra haya caducado.', 'so.report': 'Denunciar contenido inapropiado',
     'so.shareText': 'Te he hecho una canción 🎵',
-    'so.versions': 'Elige tu versión', 'so.versionsSub': 'Escucha las dos y quédate con la que más te guste. Es la que verá quien reciba el enlace.',
+    'so.versions': 'Elige tu versión', 'so.versionsSub': 'Escúchalas y quédate con la que más te guste. Es la que verá quien reciba el enlace.',
     'so.version': 'Versión {n}', 'so.revised': 'Letra cambiada', 'so.chosen': 'Elegida ✓', 'so.choose': 'Elegir esta',
-    'so.video': 'Vídeo con la letra', 'so.videoSub': 'Vertical, listo para WhatsApp, Instagram o TikTok.', 'so.videoDl': 'Descargar vídeo',
-    'so.revise': 'Cambiar la letra (1 cambio gratis)', 'so.reviseSub': 'Corrige lo que quieras y la volvemos a cantar. Tarda unos minutos.',
-    'so.reviseGo': 'Volver a cantar con esta letra', 'so.reviseWork': 'Cantando tu nueva letra… no cierres la página.', 'so.reviseErr': 'No se pudo cambiar la letra. No se ha gastado tu cambio.',
+    'so.extras': 'Estamos haciendo tu segunda versión y los vídeos. Tarda unos minutos; puedes cerrar la página y volver luego.',
+    'so.extrasDone': 'Tu Regalo Premium está completo.', 'so.reload': 'Ver ahora', 'so.extrasFail': 'Falta algo de tu Regalo Premium y no hemos podido terminarlo. Escríbenos y lo resolvemos:',
+    'so.video': 'Vídeo con la letra', 'so.videoSub': 'Vertical, listo para WhatsApp, Instagram o TikTok.', 'so.videoLoad': 'Ver el vídeo', 'so.videoDl': 'Descargar vídeo',
+    'so.revise': 'Cambiar la letra (1 cambio incluido)', 'so.reviseSub': 'Corrige lo que quieras y la volvemos a cantar. La música también cambia. La versión de ahora no se pierde.', 'so.newLyrics': 'Nueva letra',
+    'so.reviseGo': 'Volver a cantar con esta letra', 'so.reviseWork': 'Cantando tu nueva letra…', 'so.reviseErr': 'No se pudo cambiar la letra. No se ha gastado tu cambio.',
+    'err.bad_lyrics': 'La letra está vacía o es demasiado larga.',
   },
   en: {
-    'so.for': 'A song for {name}', 'so.ready': 'Their song is ready! 🎉', 'so.lyrics': 'Lyrics',
+    'so.for': 'A song for {name}', 'so.ready': 'Their song is ready! 🎉', 'so.sampleReady': 'You can listen to it now! 🎉', 'so.lyrics': 'Lyrics',
     'so.download': 'Download MP3', 'so.share': 'Share link', 'so.copied': 'Link copied. Paste it in WhatsApp.',
-    'so.preview': 'This is your free song: it plays here. To download and share, create the next one as a gift song or with the subscription.',
-    'so.upgrade': 'See pricing', 'so.mine': 'Create a song for someone special', 'so.cta': 'Create a song',
-    'so.notFound': 'We could not find this song. The link may be incomplete.', 'so.report': 'Report inappropriate content',
+    'so.free': 'This song plays here, with no download.',
+    'so.preview': 'You are hearing {n} seconds. The full song is already made: it lasts about {len}.',
+    'so.like': 'Like it? Get the whole song', 'so.likeSub': 'It unlocks this very song, just as you heard it.',
+    'so.gift': 'Full song', 'so.giftD': 'MP3 download, gift page with the lyrics and 1 lyrics change.',
+    'so.premium': 'Premium gift', 'so.premiumD': 'All of that plus a second version with different music and a vertical lyric video.',
+    'so.buyGift': 'I want the full song · {p}', 'so.buyPremium': 'I want the Premium gift · {p}', 'so.once': 'One-time payment, VAT included. Secure payment with Stripe.',
+    'so.waiver': 'I want to receive the song now. I accept the <a href="legal/condiciones.html" target="_blank">terms of sale</a> and understand that, as digital content delivered immediately, I lose the right of withdrawal as soon as it is unlocked.',
+    'so.needWaiver': 'Tick the terms box to continue.',
+    'so.useGift': 'Use my already paid Gift song', 'so.usePremium': 'Use my already paid Premium gift',
+    'so.keep': 'We keep it until {d}. If you do not buy it, it is deleted.', 'so.cancelled': 'Payment cancelled. Nothing was charged and your song is still here.',
+    'so.confirming': 'Confirming the payment…', 'so.slow': 'The payment is taking a while to confirm. Do not pay again: the song unlocks by itself once it is confirmed.',
+    'so.refunded': 'The payment for this song was refunded, so only the sample is available.',
+    'so.private': 'This song is still private. If it is yours, sign in with your email to listen.',
+    'so.mine': 'Create a song for someone special', 'so.cta': 'Create a song',
+    'so.notFound': 'We could not find this song. The link may be incomplete or the sample may have expired.', 'so.report': 'Report inappropriate content',
     'so.shareText': 'I made you a song 🎵',
-    'so.versions': 'Pick your version', 'so.versionsSub': 'Listen to both and keep your favourite. It is the one people see from your link.',
+    'so.versions': 'Pick your version', 'so.versionsSub': 'Listen and keep your favourite. It is the one people see from your link.',
     'so.version': 'Version {n}', 'so.revised': 'Lyrics changed', 'so.chosen': 'Chosen ✓', 'so.choose': 'Choose this one',
-    'so.video': 'Lyric video', 'so.videoSub': 'Vertical, ready for WhatsApp, Instagram or TikTok.', 'so.videoDl': 'Download video',
-    'so.revise': 'Change the lyrics (1 free change)', 'so.reviseSub': 'Fix anything you want and we sing it again. It takes a few minutes.',
-    'so.reviseGo': 'Sing it again with these lyrics', 'so.reviseWork': 'Singing your new lyrics… keep this page open.', 'so.reviseErr': 'The lyrics could not be changed. Your change was not used.',
+    'so.extras': 'We are making your second version and the videos. It takes a few minutes; you can close the page and come back later.',
+    'so.extrasDone': 'Your Premium gift is complete.', 'so.reload': 'See it now', 'so.extrasFail': 'Part of your Premium gift is missing and we could not finish it. Write to us and we will sort it out:',
+    'so.video': 'Lyric video', 'so.videoSub': 'Vertical, ready for WhatsApp, Instagram or TikTok.', 'so.videoLoad': 'Watch the video', 'so.videoDl': 'Download video',
+    'so.revise': 'Change the lyrics (1 change included)', 'so.reviseSub': 'Fix anything you want and we sing it again. The music changes too. The current version is kept.', 'so.newLyrics': 'New lyrics',
+    'so.reviseGo': 'Sing it again with these lyrics', 'so.reviseWork': 'Singing your new lyrics…', 'so.reviseErr': 'The lyrics could not be changed. Your change was not used.',
+    'err.bad_lyrics': 'The lyrics are empty or too long.',
   },
 });
+const M = MUSICALIA;
 const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-async function download(M, url, name) {
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const q = new URLSearchParams(location.search);
+const songId = q.get('id') || '';
+const songPath = '/api/web/song/' + encodeURIComponent(songId);
+const note = (cls, html) => `<div class="msg ${cls}">${html}</div>`;
+const minutes = (s) => (s < 60 ? `${s} s` : `${(s / 60).toLocaleString(M.lang)} min`);
+async function download(blob, name) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(await M.audioBlob(url));
+  a.href = URL.createObjectURL(await blob);
   a.download = name;
   a.click();
 }
-async function load() {
-  const M = MUSICALIA;
-  const box = document.getElementById('box');
-  const q = new URLSearchParams(location.search);
+
+/** Al volver de Stripe: se comprueba el pago y se espera a que la canción se desbloquee. */
+async function confirmPayment() {
+  $('box').innerHTML = `<section><div class="msg info" role="status">${M.t('so.confirming')}</div></section>`;
+  let ok = false;
+  for (let i = 0; i < 10 && !ok; i++) {
+    if (i) await sleep(2000);
+    if (q.get('session_id')) await M.api('/api/web/checkout/confirm', { body: { session: q.get('session_id') } }).catch(() => {});
+    ok = await M.api(songPath).then((s) => !s.locked, () => false);
+  }
+  history.replaceState(null, '', `cancion.html?id=${encodeURIComponent(songId)}`);
+  return ok ? note('ok', M.t('so.ready')) : note('info', M.t('so.slow'));
+}
+
+async function start() {
+  let top = q.get('nueva') ? 'new' : '';
+  if (q.get('pago') === 'ok') top = await confirmPayment();
+  if (q.get('pago') === 'cancelado') top = note('info', M.t('so.cancelled'));
+  await load(top);
+}
+
+async function load(top = '') {
+  const box = $('box');
   let s;
-  try { s = await M.api('/api/web/song/' + encodeURIComponent(q.get('id') || '')); }
-  catch (e) { box.innerHTML = `<section><div class="msg err">${e.code === 'not_found' ? M.t('so.notFound') : M.errorText(e)}</div><a class="btn" href="crear.html">${M.t('so.cta')}</a></section>`; return; }
+  try { s = await M.api(songPath); } catch (e) {
+    if (e.code === 'private') {
+      box.innerHTML = `<section>${note('info', M.t('so.private'))}<div class="panel" id="login"></div></section>`;
+      return mountLogin($('login'), () => load(top));
+    }
+    box.innerHTML = `<section>${note('err', e.code === 'not_found' ? M.t('so.notFound') : M.errorText(e))}<a class="btn" href="crear.html">${M.t('so.cta')}</a></section>`;
+    return;
+  }
   document.title = `${s.title} · MusicalIA`;
+  if (top === 'new') top = note('ok', M.t(s.locked ? 'so.sampleReady' : 'so.ready'));
   let blob;
-  const getBlob = async () => (blob ??= await M.audioBlob(s.audioUrl));
+  const getBlob = () => (blob ??= M.audioBlob(s.audioUrl).catch((e) => { blob = null; throw e; }));
   const versions = s.mine && s.versions?.length > 1 ? s.versions : [];
   box.innerHTML = `
     <section class="song-hero">
-      ${q.get('nueva') ? `<div class="msg ok">${M.t('so.ready')}</div>` : ''}
+      <div role="status">${top}</div>
       ${s.forName ? `<div class="for">${esc(M.t('so.for', { name: s.forName }))}</div>` : ''}
       <h1>${esc(s.title)}</h1>
-      <div class="player" id="pl"></div>
-      <div class="actions">
-        ${s.download ? `<button class="btn" id="dl">${M.t('so.download')}</button><button class="btn ghost" id="sh">${M.t('so.share')}</button>` : ''}
-      </div>
-      ${s.download ? '' : `<div class="msg info">${M.t('so.preview')} <a href="precios.html">${M.t('so.upgrade')}</a></div>`}
-      <div id="msg"></div>
+      ${s.audioUrl ? '<div class="player" id="pl"></div>' : ''}
+      ${s.locked && s.audioUrl ? `<p class="hint">${M.t('so.preview', { n: s.previewSeconds, len: minutes(s.seconds) })}</p>` : ''}
+      ${s.refunded ? note('info', M.t('so.refunded')) : ''}
+      ${s.download ? `<div class="actions"><button class="btn" id="dl">${M.t('so.download')}</button><button class="btn ghost" id="sh">${M.t('so.share')}</button></div>` : ''}
+      ${!s.locked && !s.download ? note('info', M.t('so.free')) : ''}
+      <div id="msg" role="alert"></div>
     </section>
-    ${versions.length ? `<section class="card" style="padding:24px"><h3 style="margin-top:0">${M.t('so.versions')}</h3><p class="hint">${M.t('so.versionsSub')}</p>
+    ${s.locked ? '<section class="card offer" id="offer"></section>' : ''}
+    ${s.extras ? `<div id="extras" role="status">${s.extras === 'failed' ? note('err', `${M.t('so.extrasFail')} <a href="mailto:${window.MUSICALIA_CONTACT}">${window.MUSICALIA_CONTACT}</a>`) : note('info', M.t('so.extras'))}</div>` : ''}
+    ${versions.length ? `<section class="card block"><h2 class="small">${M.t('so.versions')}</h2><p class="hint">${M.t('so.versionsSub')}</p>
       <div class="versions">${versions.map((v, i) => `<div class="version${i === s.chosen ? ' on' : ''}"><b>${M.t('so.version', { n: i + 1 })}${v.revised ? ` · ${M.t('so.revised')}` : ''}</b><div class="player" data-v="${i}"></div>
         ${i === s.chosen ? `<span class="badge">${M.t('so.chosen')}</span>` : `<button class="btn ghost" data-choose="${i}">${M.t('so.choose')}</button>`}</div>`).join('')}</div></section>` : ''}
-    ${s.videoUrl ? `<section class="card" style="padding:24px"><h3 style="margin-top:0">${M.t('so.video')}</h3><p class="hint">${M.t('so.videoSub')}</p>
-      <video id="vid" class="lyric-video" controls playsinline preload="none"></video>
-      <div class="actions"><button class="btn" id="vdl">${M.t('so.videoDl')}</button></div></section>` : ''}
-    <section class="card" style="padding:24px"><h3 style="margin-top:0">${M.t('so.lyrics')}</h3><div class="lyrics">${M.lyricsHtml(s.lyrics)}</div>
+    ${s.videoUrl ? `<section class="card block"><h2 class="small">${M.t('so.video')}</h2><p class="hint">${M.t('so.videoSub')}</p><div id="vid"></div>
+      <div class="actions"><button class="btn ghost" id="vload">${M.t('so.videoLoad')}</button><button class="btn" id="vdl">${M.t('so.videoDl')}</button></div></section>` : ''}
+    <section class="card block"><h2 class="small">${M.t('so.lyrics')}</h2><div class="lyrics">${M.lyricsHtml(s.lyrics)}</div>
       ${s.mine && s.revisionsLeft > 0 ? `<details class="revise"><summary>${M.t('so.revise')}</summary><p class="hint">${M.t('so.reviseSub')}</p>
-        <textarea id="newLyrics" rows="14">${esc(s.lyrics)}</textarea><button class="btn block" id="rev">${M.t('so.reviseGo')}</button><div id="revMsg"></div></details>` : ''}</section>
-    <section style="text-align:center"><h3>${M.t('so.mine')}</h3><a class="btn" href="crear.html">${M.t('so.cta')}</a>
+        <textarea id="newLyrics" rows="14" aria-label="${M.t('so.newLyrics')}">${esc(s.lyrics)}</textarea><button class="btn block" id="rev">${M.t('so.reviseGo')}</button><div id="revMsg" role="status"></div></details>` : ''}</section>
+    <section style="text-align:center">${s.mine ? '' : `<h2 class="small">${M.t('so.mine')}</h2>`}<a class="btn${s.locked ? ' ghost' : ''}" href="crear.html">${M.t('so.cta')}</a>
       <p class="hint" style="margin-top:20px"><a href="mailto:${window.MUSICALIA_CONTACT}?subject=${encodeURIComponent('Denuncia canción ' + s.id)}">${M.t('so.report')}</a></p></section>`;
-  M.player(document.getElementById('pl'), null, getBlob);
-  box.querySelectorAll('.player[data-v]').forEach((el) => {
-    const v = versions[Number(el.dataset.v)];
-    let b;
-    M.player(el, null, async () => (b ??= await M.audioBlob(v.audioUrl)));
-  });
+  if (s.audioUrl) M.player($('pl'), null, getBlob, { eager: true, onPlay: () => { if (s.locked) M.trackOnce('muestra_escuchada', 'escuchada:' + s.id); } });
+  if (s.locked) offer(s);
+  if (s.extras === 'working') watchExtras();
+  box.querySelectorAll('.player[data-v]').forEach((el) => M.player(el, null, () => M.audioBlob(versions[Number(el.dataset.v)].audioUrl)));
   box.querySelectorAll('[data-choose]').forEach((btn) => (btn.onclick = async () => {
     btn.disabled = true;
-    try { await M.api(`/api/web/song/${s.id}/choose`, { body: { version: Number(btn.dataset.choose) } }); load(); }
-    catch (e) { btn.disabled = false; document.getElementById('msg').innerHTML = `<div class="msg err">${M.errorText(e)}</div>`; }
+    try { await M.api(`${songPath}/choose`, { body: { version: Number(btn.dataset.choose) } }); load(); }
+    catch (e) { btn.disabled = false; $('msg').innerHTML = note('err', M.errorText(e)); }
   }));
-  const vid = document.getElementById('vid');
-  if (vid) M.audioBlob(s.videoUrl).then((b) => { vid.src = URL.createObjectURL(b); }).catch(() => {});
-  document.getElementById('vdl')?.addEventListener('click', () => download(M, s.videoUrl, s.videoName || 'video.mp4'));
-  document.getElementById('dl')?.addEventListener('click', async () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(await getBlob());
-    a.download = s.fileName || 'cancion.mp3';
-    a.click();
-  });
-  document.getElementById('sh')?.addEventListener('click', async () => {
-    const url = location.origin + location.pathname + '?id=' + s.id;
-    if (navigator.share) { try { await navigator.share({ title: s.title, text: M.t('so.shareText'), url }); return; } catch {} }
-    await navigator.clipboard?.writeText(url);
-    document.getElementById('msg').innerHTML = `<div class="msg ok">${M.t('so.copied')}</div>`;
-  });
-  document.getElementById('rev')?.addEventListener('click', async (ev) => {
-    const out = document.getElementById('revMsg');
+  // El vídeo solo se descarga si el cliente lo pide.
+  let video;
+  const getVideo = () => (video ??= M.audioBlob(s.videoUrl).catch((e) => { video = null; throw e; }));
+  const busy = (id, fn) => $(id)?.addEventListener('click', async (ev) => {
     ev.target.disabled = true;
-    let jobId;
-    try { ({ jobId } = await M.api(`/api/web/song/${s.id}/revise`, { body: { lyrics: document.getElementById('newLyrics').value } })); }
-    catch (e) { ev.target.disabled = false; out.innerHTML = `<div class="msg err">${M.errorText(e)}</div>`; return; }
-    out.innerHTML = `<div class="msg info">${M.t('so.reviseWork')}</div>`;
-    while (true) {
-      await new Promise((r) => setTimeout(r, 4000));
-      let job;
-      try { job = await M.api('/api/web/jobs/' + jobId); } catch { continue; }
-      if (job.status === 'done') { location.href = `cancion.html?id=${s.id}&nueva=1`; return; }
-      if (job.status === 'error') { out.innerHTML = `<div class="msg err">${M.t('so.reviseErr')}</div>`; return; }
+    await fn(ev.target).catch((e) => ($('msg').innerHTML = note('err', M.errorText(e))));
+    ev.target.disabled = false;
+  });
+  busy('vload', async (b) => {
+    const src = URL.createObjectURL(await getVideo());
+    $('vid').innerHTML = `<video class="lyric-video" controls playsinline src="${src}"></video>`;
+    b.remove();
+  });
+  busy('vdl', () => download(getVideo(), s.videoName || 'video.mp4'));
+  busy('dl', () => download(getBlob(), s.fileName || 'cancion.mp3'));
+  busy('sh', async () => {
+    const url = location.origin + location.pathname + '?id=' + s.id;
+    if (navigator.share) {
+      try { return await navigator.share({ title: s.title, text: M.t('so.shareText'), url }); }
+      catch (e) { if (e.name === 'AbortError') return; }
     }
+    await navigator.clipboard.writeText(url);
+    $('msg').innerHTML = note('ok', M.t('so.copied'));
+  });
+  $('rev')?.addEventListener('click', async (ev) => {
+    const out = $('revMsg');
+    ev.target.disabled = true;
+    out.innerHTML = note('info', M.t('so.reviseWork'));
+    try {
+      const { jobId } = await M.api(`${songPath}/revise`, { body: { lyrics: $('newLyrics').value } });
+      const job = await M.waitJob(jobId, (j) => { out.innerHTML = note('info', j.status === 'offline' ? M.t('job.offline') : j.status === 'queued' && j.ahead ? M.aheadText(j.ahead) : M.t('so.reviseWork')); });
+      if (job.status === 'done') return load('new');
+      out.innerHTML = note('err', job.status === 'lost' ? M.t('job.lost') : job.error === 'content_blocked' ? M.errorText({ code: job.error }) : M.t('so.reviseErr'));
+    } catch (e) { out.innerHTML = note('err', M.errorText(e)); }
+    ev.target.disabled = false;
   });
 }
-document.addEventListener('musicalia:ready', load);
+
+/** Compra de ESTA canción: completa o Premium. */
+async function offer(s) {
+  const [cfg, me] = await Promise.all([M.api('/api/web/config').catch(() => null), M.api('/api/web/me').catch(() => null)]);
+  if (!cfg) return $('offer').remove();
+  const price = { gift: cfg.prices.giftLaunch ?? cfg.prices.gift, premium: cfg.prices.premium };
+  const opt = (p, on) => `<label class="pick"><input type="radio" name="product" value="${p}" ${on ? 'checked' : ''}><span><b>${M.t('so.' + p)} · ${price[p]}</b><small>${M.t(`so.${p}D`)}</small></span></label>`;
+  const until = new Date(s.keepUntil).toLocaleDateString(M.lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long' });
+  $('offer').innerHTML = `<h2 class="small">${M.t('so.like')}</h2><p class="hint">${M.t('so.likeSub')}</p>
+    ${me?.giftCredits > 0 ? `<button class="btn block" data-unlock="gift">${M.t('so.useGift')}</button>` : ''}
+    ${me?.premiumCredits > 0 ? `<button class="btn block" data-unlock="premium">${M.t('so.usePremium')}</button>` : ''}
+    <fieldset><legend class="sr">${M.t('so.like')}</legend>${opt('gift', true)}${opt('premium')}</fieldset>
+    <label class="waiver"><input type="checkbox" id="waiver"><span>${M.t('so.waiver')}</span></label>
+    <div id="buyMsg" role="alert"></div>
+    <button class="btn block" id="buy"></button><p class="hint">${M.t('so.once')} ${M.t('so.keep', { d: until })}</p>`;
+  const chosen = () => document.querySelector('[name=product]:checked').value;
+  const label = () => ($('buy').textContent = M.t(chosen() === 'gift' ? 'so.buyGift' : 'so.buyPremium', { p: price[chosen()] }));
+  document.querySelectorAll('[name=product]').forEach((r) => (r.onchange = label));
+  label();
+  const fail = (e) => ($('buyMsg').innerHTML = note('err', M.errorText(e)));
+  $('buy').onclick = async () => {
+    if (!$('waiver').checked) {
+      $('buyMsg').innerHTML = note('err', M.t('so.needWaiver'));
+      return $('waiver').focus();
+    }
+    $('buy').disabled = true;
+    try {
+      location.href = (await M.api('/api/web/checkout', { body: { product: chosen(), song: s.id, waiver: true, lang: M.lang, source: M.source() } })).url;
+    } catch (e) { fail(e); $('buy').disabled = false; }
+  };
+  document.querySelectorAll('[data-unlock]').forEach((b) => (b.onclick = async () => {
+    b.disabled = true;
+    try { await M.api(`${songPath}/unlock`, { body: { product: b.dataset.unlock } }); load('new'); }
+    catch (e) { fail(e); b.disabled = false; }
+  }));
+}
+
+/** Premium en marcha: avisa al terminar, sin cortar lo que se esté escuchando. */
+async function watchExtras() {
+  while ($('extras')) {
+    await sleep(8000);
+    const s = await M.api(songPath).catch(() => null);
+    if (!s || s.extras === 'working' || !$('extras')) continue;
+    if (s.extras === 'failed') return load();
+    $('extras').innerHTML = note('ok', `${M.t('so.extrasDone')} <button class="btn small" id="see">${M.t('so.reload')}</button>`);
+    $('see').onclick = () => load();
+    return;
+  }
+}
+document.addEventListener('musicalia:ready', start);
 </script>
 </body>
 </html>

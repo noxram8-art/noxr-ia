@@ -20,20 +20,20 @@
 <script>
 MUSICALIA.add({
   es: {
-    'ac.title': 'Mi cuenta', 'ac.free': 'Canción gratis', 'ac.month': 'Canciones este mes', 'ac.gifts': 'Canciones regalo', 'ac.premium': 'Regalos Premium',
+    'ac.title': 'Mi cuenta', 'ac.free': 'Muestras gratis', 'ac.month': 'Canciones este mes', 'ac.gifts': 'Canciones regalo', 'ac.premium': 'Regalos Premium',
     'ac.subOn': 'Suscripción activa hasta el {d}.', 'ac.subEnd': 'Suscripción cancelada: sigue activa hasta el {d}.', 'ac.subOff': 'No tienes suscripción.',
     'ac.create': 'Crear una canción', 'ac.prices': 'Ver precios', 'ac.manage': 'Gestionar suscripción y facturas', 'ac.logout': 'Salir',
     'ac.songs': 'Mis canciones', 'ac.none': 'Todavía no has creado ninguna canción.', 'ac.paid': '¡Pago recibido! Ya puedes crear tu canción.',
     'ac.paidWait': 'Estamos confirmando el pago con el banco…', 'ac.cancelled': 'Listo: tu suscripción no se renovará.',
-    'k.free': 'gratis', 'k.sub': 'suscripción', 'k.gift': 'regalo', 'k.premium': 'Premium', 'err.no_billing': 'No hay ninguna suscripción que gestionar.',
+    'k.free': 'gratis', 'k.sample': 'muestra · sin pagar', 'ac.working': 'Estamos haciendo una canción tuya.', 'ac.see': 'Ver cómo va', 'k.sub': 'suscripción', 'k.gift': 'regalo', 'k.premium': 'Premium', 'err.no_billing': 'No hay ninguna suscripción que gestionar.',
   },
   en: {
-    'ac.title': 'My account', 'ac.free': 'Free song', 'ac.month': 'Songs this month', 'ac.gifts': 'Gift songs', 'ac.premium': 'Premium gifts',
+    'ac.title': 'My account', 'ac.free': 'Free samples', 'ac.month': 'Songs this month', 'ac.gifts': 'Gift songs', 'ac.premium': 'Premium gifts',
     'ac.subOn': 'Subscription active until {d}.', 'ac.subEnd': 'Subscription cancelled: active until {d}.', 'ac.subOff': 'You have no subscription.',
     'ac.create': 'Create a song', 'ac.prices': 'See pricing', 'ac.manage': 'Manage subscription and invoices', 'ac.logout': 'Sign out',
     'ac.songs': 'My songs', 'ac.none': 'You have not created any songs yet.', 'ac.paid': 'Payment received! You can create your song now.',
     'ac.paidWait': 'Confirming the payment with the bank…', 'ac.cancelled': 'Done: your subscription will not renew.',
-    'k.free': 'free', 'k.sub': 'subscription', 'k.gift': 'gift', 'k.premium': 'Premium', 'err.no_billing': 'There is no subscription to manage.',
+    'k.free': 'free', 'k.sample': 'sample · not paid', 'ac.working': 'We are making a song of yours.', 'ac.see': 'See progress', 'k.sub': 'subscription', 'k.gift': 'gift', 'k.premium': 'Premium', 'err.no_billing': 'There is no subscription to manage.',
   },
 });
 document.addEventListener('musicalia:ready', async () => {
@@ -67,9 +67,10 @@ document.addEventListener('musicalia:ready', async () => {
   box.innerHTML = `
     ${q.get('pago') === 'ok' && (me.subActive || me.giftCredits || me.premiumCredits) ? `<div class="msg ok">${M.t('ac.paid')}</div>` : ''}
     ${q.get('baja') === 'ok' ? `<div class="msg ok">${M.t('ac.cancelled')}</div>` : ''}
-    <h2>${M.t('ac.title')}</h2><p class="sub">${esc(me.email)}</p>
+    ${me.job ? `<div class="msg info">${M.t('ac.working')} <a href="crear.html">${M.t('ac.see')}</a></div>` : ''}
+    <h1 class="page">${M.t('ac.title')}</h1><p class="sub">${esc(me.email)}</p>
     <div class="stats">
-      <div class="stat"><b>${me.freeLeft}</b><span>${M.t('ac.free')}</span></div>
+      <div class="stat"><b>${me.samplesLeft}</b><span>${M.t('ac.free')}</span></div>
       <div class="stat"><b>${me.subActive ? me.monthLeft : '—'}</b><span>${M.t('ac.month')}</span></div>
       <div class="stat"><b>${me.giftCredits}</b><span>${M.t('ac.gifts')}</span></div>
       <div class="stat"><b>${me.premiumCredits ?? 0}</b><span>${M.t('ac.premium')}</span></div>
@@ -77,7 +78,7 @@ document.addEventListener('musicalia:ready', async () => {
     <p>${sub}</p><div id="msg"></div>
     <div class="actions">
       <a class="btn" href="crear.html">${M.t('ac.create')}</a>
-      ${me.subActive && me.canManageBilling ? `<button class="btn ghost" id="manage">${M.t('ac.manage')}</button>` : `<a class="btn ghost" href="precios.html">${M.t('ac.prices')}</a>`}
+      ${me.hasSub && me.canManageBilling ? `<button class="btn ghost" id="manage">${M.t('ac.manage')}</button>` : `<a class="btn ghost" href="precios.html">${M.t('ac.prices')}</a>`}
     </div>
     <h3 style="margin-top:30px">${M.t('ac.songs')}</h3>
     <div class="songs">${me.songs.length ? me.songs.map((s) => `<a href="cancion.html?id=${s.id}"><span>${esc(s.title)}${s.forName ? ` <small>· ${esc(s.forName)}</small>` : ''}</span><small>${s.seconds} s · ${M.t('k.' + s.kind)}</small></a>`).join('') : `<p class="hint">${M.t('ac.none')}</p>`}</div>
