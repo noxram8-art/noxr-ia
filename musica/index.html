@@ -6,14 +6,14 @@
 <title>MusicalIA Song Maker · Una canción con su nombre. Escúchala antes de pagar</title>
 <!-- seo -->
 <meta name="description" content="Crea una canción personalizada con el nombre y los detalles de esa persona. Escucha 30 segundos gratis y paga solo si te gusta.">
-<link rel="canonical" href="https://noxram8-art.github.io/noxr-ia/musica/">
+<link rel="canonical" href="https://musica.noxr-ia.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MusicalIA Song Maker">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="MusicalIA Song Maker · Una canción con su nombre. Escúchala antes de pagar">
 <meta property="og:description" content="Crea una canción personalizada con el nombre y los detalles de esa persona. Escucha 30 segundos gratis y paga solo si te gusta.">
-<meta property="og:url" content="https://noxram8-art.github.io/noxr-ia/musica/">
-<meta property="og:image" content="https://noxram8-art.github.io/noxr-ia/musica/img/compartir.png">
+<meta property="og:url" content="https://musica.noxr-ia.com/">
+<meta property="og:image" content="https://musica.noxr-ia.com/img/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MusicalIA: una canción con su nombre. Escúchala antes de pagar.">
@@ -172,15 +172,23 @@ const FAQ_EN = [
 ];
 document.addEventListener('musicalia:ready', () => {
   const M = MUSICALIA;
-  M.player(document.getElementById('heroPlayer'), 'muestras/marta.mp3');
+  // Se descarga entera (no por trozos): el iPhone no reproduce un MP3 directo si el alojamiento no admite trozos.
+  const sample = (el, file) => M.player(el, null, async () => {
+    const r = await fetch(`muestras/${file}.mp3`);
+    if (!r.ok) throw new Error('offline');
+    return r.blob();
+  }, { eager: true });
+  sample(document.getElementById('heroPlayer'), 'marta');
+  // Las demás, solo al acercarse a ellas, para no gastar datos.
+  const near = new IntersectionObserver((seen) => seen.filter((x) => x.isIntersecting).forEach((x) => { near.unobserve(x.target); sample(x.target, x.target.dataset.file); }), { rootMargin: '500px' });
   const box = document.getElementById('samples');
   for (const s of SAMPLES) {
     const [title, meta, details] = s[M.lang] ?? s.es;
     const card = document.createElement('div');
     card.className = 'card sample';
-    card.innerHTML = `<h3>${title}</h3><div class="meta">${meta}<br>${details}</div><div class="player"></div>`;
+    card.innerHTML = `<h3>${title}</h3><div class="meta">${meta}<br>${details}</div><div class="player" data-file="${s.file}"></div>`;
     box.append(card);
-    M.player(card.querySelector('.player'), `muestras/${s.file}.mp3`);
+    near.observe(card.querySelector('.player'));
   }
   if (M.lang === 'en') document.getElementById('faq').innerHTML = FAQ_EN.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
   renderPlans(document.getElementById('prices'), { linkOnly: true }).then((cfg) => {

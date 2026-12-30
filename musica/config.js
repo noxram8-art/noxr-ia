@@ -6,9 +6,9 @@ window.MUSICALIA_API =
   location.hostname === 'localhost' || location.hostname === '127.0.0.1'
     ? 'http://localhost:8787'
     : 'https://fool-observer-shanty.ngrok-free.dev';
-// Dirección pública de la web (sin barra al final). De aquí salen canonical, Open Graph, sitemap.xml y robots.txt:
+// Dirección principal de la web (sin barra al final); la copia de GitHub también apunta a ella. De aquí salen canonical, Open Graph, sitemap.xml y robots.txt:
 // después de cambiarla, ejecutar `node hacer-seo.mjs`.
-window.MUSICALIA_SITE = 'https://noxram8-art.github.io/noxr-ia/musica';
+window.MUSICALIA_SITE = 'https://musica.noxr-ia.com';
 // Páginas por ocasión que se enlazan en el pie. Ejemplo: { url: 'cumpleanos.html', es: 'Canción de cumpleaños', en: 'Birthday song' }
 window.MUSICALIA_OCCASIONS = [
   { url: 'cancion-de-cumpleanos-personalizada/', es: 'Canción de cumpleaños', en: 'Birthday song' },
